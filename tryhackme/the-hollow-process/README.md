@@ -2,7 +2,7 @@
 
 **Ilya Reish | December 2, 2026 | TryHackMe — The Hollow Process | 100% completed**
 
-[Technical case study](technical/README.md)
+[Portfolio HTML report](portfolio-report.html) · [Full technical case study](technical/README.md) · [Technical HTML report](technical/technical-report.html)
 
 ## Overview
 

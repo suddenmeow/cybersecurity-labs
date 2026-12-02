@@ -1,0 +1,116 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Hollow Process — Portfolio report</title><style>body{font:16px/1.6 system-ui,sans-serif;max-width:1100px;margin:36px auto;padding:0 24px;color:#202a35;background:#fff}h1,h2,h3{line-height:1.25;color:#12273d}h2{margin-top:2em;border-bottom:1px solid #dce4eb;padding-bottom:.35em}img{max-width:100%;height:auto;border:1px solid #ccd4dc;display:block;margin:12px auto 26px}table{border-collapse:collapse;width:100%;margin:1em 0}th,td{border:1px solid #d8e0e6;padding:.5em;text-align:left;vertical-align:top}th{background:#edf2f7}pre{background:#f1f4f7;padding:16px;overflow:auto;border-radius:6px}code{font-family:Consolas,monospace;font-size:.9em;overflow-wrap:anywhere}a{color:#175d9a}p{margin:.75em 0}</style></head><body><nav><a href="README.md">Portfolio Markdown</a> · <a href="technical/technical-report.html">Technical HTML report</a></nav><h1>Windows DFIR: Remote Endpoint Triage and Evidence Correlation</h1>
+<p><strong>Ilya Reish | December 2, 2026 | TryHackMe — The Hollow Process | 100% completed</strong></p>
+<h2>Overview</h2>
+<p>I investigated a simulated Windows endpoint using Kansa, WinRM and PowerShell. The goal was to collect and preserve forensic artifacts, correlate suspicious activity across independent sources, and extend the collection framework when built-in capabilities were insufficient. The exercise was completed in an authorized training environment with AI-assisted guidance. This public edition omits active-room solutions and room-specific indicators.</p>
+<table>
+<thead>
+<tr>
+  <th>Metric</th>
+  <th style="text-align:right">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Initial collection jobs completed</td>
+  <td style="text-align:right">14/15</td>
+</tr>
+<tr>
+  <td>Custom collectors exercised</td>
+  <td style="text-align:right">3</td>
+</tr>
+<tr>
+  <td>Original evidence files verified</td>
+  <td style="text-align:right">16/16</td>
+</tr>
+<tr>
+  <td>Hash mismatches</td>
+  <td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table>
+<p><img src="screenshots/completion.png" alt="Room completion"></p>
+<h2>Investigation and findings</h2>
+<p><strong>Acquisition and integrity.</strong> I established authorized remote connectivity, reviewed the configured Kansa modules, acquired endpoint artifacts and created an initial SHA-256 manifest. One collector failed because a required dependency was unavailable; I documented the gap rather than modifying the target.</p>
+<p><strong>Evidence correlation.</strong> I used structured PowerShell CSV analysis to correlate account, process, network, historical application and system configuration records. I assessed process ancestry, compared identifiers across artifacts and distinguished observed execution from configured behavior. No individual process name, signature or port was treated as proof of maliciousness.</p>
+<p><strong>Adaptive binary analysis.</strong> When executable version metadata was unavailable, I developed a SHA-256 comparison collector to test the binary-identity hypothesis against reference files. The method demonstrated how cryptographic comparison can resolve an identification gap that metadata and signature checks alone cannot. On-disk identity does not establish process-memory integrity or the safety of a signed utility.</p>
+<p><strong>Final verification.</strong> All 16 original files matched their initial SHA-256 hashes. This establishes content stability during analysis, not authenticity before acquisition. Later custom outputs were outside the original manifest.</p>
+<h2>Custom forensic collectors</h2>
+<p>The three generalized, read-only examples below are reconstructed from the lab collectors. The lab versions executed successfully; these parameterized versions have not been runtime-tested on Windows or independently verified against original files. They are standalone examples; Kansa integration may require an adapter. Use only on authorized systems.</p>
+<h3>Get-SuspiciousBinary.ps1</h3>
+<pre><code class="language-powershell"># Get-SuspiciousBinary.ps1
+# Purpose: Collect suspicious executable metadata
+# Read-only Kansa forensic collection module
+param([Parameter(Mandatory)][string]$Path)
+if (Test-Path -LiteralPath $path) {
+    $file = Get-Item -LiteralPath $path
+    $version = $file.VersionInfo
+    $signature = Get-AuthenticodeSignature -FilePath $path
+    $hash = Get-FileHash -LiteralPath $path -Algorithm SHA256
+    [PSCustomObject]@{
+        ComputerName = $env:COMPUTERNAME
+        FileName = $file.Name
+        FullPath = $file.FullName
+        FileSize = $file.Length
+        CreationTimeUtc = $file.CreationTimeUtc
+        LastWriteTimeUtc = $file.LastWriteTimeUtc
+        OriginalFilename = $version.OriginalFilename
+        InternalName = $version.InternalName
+        FileDescription = $version.FileDescription
+        ProductName = $version.ProductName
+        CompanyName = $version.CompanyName
+        FileVersion = $version.FileVersion
+        SHA256 = $hash.Hash
+        SignatureStatus = $signature.Status
+        Signer = $signature.SignerCertificate.Subject
+    }
+} else { Write-Error &quot;Executable not found: $path&quot; }
+</code></pre>
+<h3>Get-BinaryComparison.ps1</h3>
+<pre><code class="language-powershell"># Get-BinaryComparison.ps1
+# Purpose: Identify a renamed Windows executable through SHA256 hash comparison.
+param(
+    [Parameter(Mandatory)][string]$SuspiciousPath,
+    [Parameter(Mandatory)][string[]]$ReferencePaths
+)
+$suspiciousHash = (Get-FileHash -LiteralPath $SuspiciousPath -Algorithm SHA256 -ErrorAction Stop).Hash
+$paths = @($SuspiciousPath) + $ReferencePaths
+foreach ($path in $paths) {
+    if (Test-Path -LiteralPath $path) {
+        $file = Get-Item -LiteralPath $path
+        $hash = Get-FileHash -LiteralPath $path -Algorithm SHA256
+        [PSCustomObject]@{
+            FileName = $file.Name
+            FullPath = $file.FullName
+            FileSize = $file.Length
+            SHA256 = $hash.Hash
+            MatchesSuspect = ($hash.Hash -eq $suspiciousHash)
+        }
+    }
+}
+</code></pre>
+<h3>Get-RegistryStartup.ps1</h3>
+<pre><code class="language-powershell"># Get-RegistryStartup.ps1
+# Purpose: Collect registry autostart entries
+# Read-only Kansa forensic collection module
+param([Parameter(Mandatory)][string[]]$Paths)
+foreach ($path in $paths) {
+    if (Test-Path -LiteralPath $path) {
+        $key = Get-Item -LiteralPath $path
+        foreach ($name in $key.GetValueNames()) {
+            [PSCustomObject]@{
+                ComputerName = $env:COMPUTERNAME
+                RegistryPath = $path
+                ValueName = $name
+                ValueType = $key.GetValueKind($name).ToString()
+                ValueData = ($key.GetValue($name) -join '; ')
+            }
+        }
+    }
+}
+</code></pre>
+<h2>Limitations and professional application</h2>
+<p>The raw forensic CSVs and original manifest were not exported; retained screenshots support the private case notes. Initial access, attribution, successful command-and-control, exfiltration and a complete incident timeline were not established. No memory acquisition, destructive testing or live remediation was performed.</p>
+<p>In a production case, I would preserve volatile data and event logs, validate reference binaries against trusted sources, maintain chain-of-custody records, and coordinate containment and recovery. This case demonstrates remote endpoint triage, PowerShell development, hypothesis testing, cross-artifact threat hunting, evidence integrity and defensible DFIR reporting.</p>
+<h2>References</h2>
+<p><a href="https://tryhackme.com/">TryHackMe</a> · <a href="https://github.com/davehull/Kansa">Kansa</a> · <a href="https://attack.mitre.org/">MITRE ATT&amp;CK</a> · <a href="https://tryhackme.com/legal/acceptable-use-policy">TryHackMe Acceptable Use Policy</a></p>
+</body></html>
