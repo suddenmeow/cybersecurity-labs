@@ -1,0 +1,97 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technical Report | DarkMatter</title><style>
+:root{color-scheme:light;--ink:#203043;--muted:#526577;--accent:#126568;--line:#dce5e9;--light:#f3f8f8}*{box-sizing:border-box}body{margin:0;background:#edf2f4;color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}main{max-width:1050px;margin:32px auto;padding:42px 54px;background:#fff;border:1px solid var(--line);border-radius:9px}h1,h2,h3{line-height:1.23;letter-spacing:-.025em}h1{font-size:clamp(26px,4.2vw,40px);max-width:850px;margin:8px 0 12px}h2{font-size:23px;margin:0 0 12px}p{margin:9px 0 14px}a{color:var(--accent)}.kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:750}.meta{color:var(--muted);font-size:14px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:24px 0}.stats div{padding:15px;background:var(--light);border:1px solid var(--line);border-radius:6px}.stats strong{display:block;font-size:26px;line-height:1.1}.stats small{color:var(--muted)}section{border-top:1px solid var(--line);padding-top:22px;margin-top:28px}figure{margin:16px 0 18px;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#f7f9fa}figure img{display:block;max-width:100%;height:auto;margin:auto}figcaption{font-size:13px;padding:10px 13px;border-top:1px solid var(--line);color:var(--muted)}figcaption strong{color:var(--accent)}.evidence{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,370px),1fr));gap:12px;align-items:start}.evidence figure{margin:0}.evidence a{display:block}table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0 16px}th,td{padding:10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}th{background:var(--light);font-weight:700}details{padding:12px 15px;border:1px solid var(--line);border-radius:6px;margin:15px 0}summary{color:var(--accent);cursor:pointer;font-weight:650}details .evidence{margin-top:12px}pre{background:#142331;color:#e7eff7;padding:16px;overflow:auto;border-radius:6px;font-size:13px;line-height:1.5}footer{border-top:1px solid var(--line);margin-top:26px;padding-top:12px;font-size:13px;color:var(--muted)}@media(max-width:650px){main{padding:24px 16px;margin:0;border:0}.stats{gap:5px}.stats div{padding:10px}.stats strong{font-size:21px}th,td{padding:7px;font-size:12px}}@media print{body{background:white}main{border:0;padding:0;margin:0}figure,table,tr{break-inside:avoid}}
+</style></head><body><main><header><div class="kicker">Incident response / Technical Report</div><h1>Ransomware Incident Response &amp; Cryptographic Key Recovery</h1><p class="meta">Ilya Reish | DarkMatter · TryHackMe | December 11–12, 2026 (December 12 UTC)</p><div class="stats"><div><strong>2 / 2</strong><small>Documents recovered</small></div><div><strong>128-bit</strong><small>RSA modulus</small></div><div><strong>100%</strong><small>Room completion</small></div></div></header>
+<section><h2>1. Scope and evidence collection</h2>
+<p>Objective: restore the two files affected by the simulated DarkInjector ransomware incident using the artifacts left in the isolated DarkMatter VM. Initial terminal observation: 2026-12-12 03:43:06 UTC; user ubuntu, host tryhackme.</p>
+<p>The desktop contained school_report.docx.enc and student_grades.docx.enc, both displayed as approximately 49 KB and owned by root. SHA-256 hashes were recorded before decryption. The file utility returned unusual heuristic identifications (ASCII text and MGR bitmap); these do not identify the encryption algorithm or establish compromise scope.</p>
+<p>Evidence handling: hashes are recorded in the screenshots; original ciphertext copies and a forensic image were not collected in the documented workflow.</p>
+<div class="evidence"><figure><a href="screenshots/01_ransomware_notification.webp" id="evidence-1"><img src="screenshots/01_ransomware_notification.webp" alt="Initial desktop: two encrypted documents and a ransomware note. The separate color-management authentication prompt is unrelated per the room brief." loading="lazy"></a><figcaption><strong>Evidence 01.</strong> Initial desktop: two encrypted documents and a ransomware note. The separate color-management authentication prompt is unrelated per the room brief.</figcaption></figure><figure><a href="screenshots/02_encrypted_file_inventory.webp" id="evidence-2"><img src="screenshots/02_encrypted_file_inventory.webp" alt="Initial file inventory, UTC timestamp and SHA-256 hashes of both encrypted documents. File-type signatures are heuristic, not proof of the encryption algorithm." loading="lazy"></a><figcaption><strong>Evidence 02.</strong> Initial file inventory, UTC timestamp and SHA-256 hashes of both encrypted documents. File-type signatures are heuristic, not proof of the encryption algorithm.</figcaption></figure></div>
+<details><summary>Room scope evidence</summary><div class="evidence"><figure><a href="screenshots/03_room_scope.webp" id="evidence-3"><img src="screenshots/03_room_scope.webp" alt="TryHackMe scenario and authorized recovery objective. Source: TryHackMe DarkMatter room brief." loading="lazy"></a><figcaption><strong>Evidence 03.</strong> TryHackMe scenario and authorized recovery objective. Source: TryHackMe DarkMatter room brief.</figcaption></figure></div></details>
+</section>
+<section><h2>2. Artifact discovery and hypothesis</h2>
+<p>Observation: /tmp contained public_key.txt (50 bytes) and encrypted_aes_key.bin (16 bytes), both root-owned and readable by the lab user. The public key exposed modulus n and public exponent e = 65537. Python confirmed n.bit_length() = 128.</p>
+<p>Hypothesis: the weak RSA modulus and accessible artifacts may allow private-exponent reconstruction and restoration of encrypted documents. The encrypted AES key filename supports a hybrid-encryption interpretation; the AES mode, padding and key-unwrapping implementation were not independently inspected.</p>
+<div class="evidence"><figure><a href="screenshots/04_debug_artifacts.webp" id="evidence-4"><img src="screenshots/04_debug_artifacts.webp" alt="Discovery of public_key.txt (50 bytes) and encrypted_aes_key.bin (16 bytes) under /tmp; public exponent 65537. Challenge modulus masked." loading="lazy"></a><figcaption><strong>Evidence 04.</strong> Discovery of public_key.txt (50 bytes) and encrypted_aes_key.bin (16 bytes) under /tmp; public exponent 65537. Challenge modulus masked.</figcaption></figure><figure><a href="screenshots/05_rsa_modulus_analysis.webp" id="evidence-5"><img src="screenshots/05_rsa_modulus_analysis.webp" alt="Python 3.12.3 confirms a 128-bit RSA modulus; challenge-specific value masked." loading="lazy"></a><figcaption><strong>Evidence 05.</strong> Python 3.12.3 confirms a 128-bit RSA modulus; challenge-specific value masked.</figcaption></figure></div>
+<details><summary>Additional workspace evidence</summary><div class="evidence"><figure><a href="screenshots/08_script_setup.webp" id="evidence-8"><img src="screenshots/08_script_setup.webp" alt="Dedicated analysis directory created and recovery script prepared; challenge modulus masked." loading="lazy"></a><figcaption><strong>Evidence 08.</strong> Dedicated analysis directory created and recovery script prepared; challenge modulus masked.</figcaption></figure></div></details>
+</section>
+<section><h2>3. Cryptographic analysis and validation</h2>
+<p>Method: the custom Python script uses integer square roots and bounded Fermat factorization. For a² − n = b², the factors are p = a − b and q = a + b. Given the lab’s prime factors, φ(n) = (p − 1)(q − 1), and d is the modular inverse of e modulo φ(n).</p>
+<table><thead><tr><th>Validation</th><th>Observed result</th></tr></thead><tbody><tr><td>RSA modulus length</td><td>128 bits</td></tr><tr><td>Absolute factor difference</td><td>24</td></tr><tr><td>Fermat iterations</td><td>1</td></tr><tr><td>Factor product p × q = n</td><td>True</td></tr><tr><td>Modular inverse check</td><td>True</td></tr><tr><td>RSA round-trip for test message 42</td><td>PASSED</td></tr><tr><td>Recorded script elapsed time</td><td>0.000204 seconds (0.204 ms)</td></tr></tbody></table>
+<p>Finding: small modulus size and closely spaced primes made this RSA key readily factorable. The recovered private exponent was validated mathematically before use. The test was a textbook RSA round-trip, not a production cryptographic assurance test.</p>
+<p>The script was prepared with AI assistance and executed in the lab by the author. The repository copy reproduces the lab algorithm without hardcoded key parameters; comments and a docstring have been cleaned up. It is educational recovery tooling, not a general decryptor.</p>
+<div class="evidence"><figure><a href="screenshots/09_key_recovery_validation.webp" id="evidence-9"><img src="screenshots/09_key_recovery_validation.webp" alt="Observed recovery: factorization and inverse verified, factor difference 24, one iteration, round-trip PASSED, elapsed 0.000204 s. Key material masked." loading="lazy"></a><figcaption><strong>Evidence 09.</strong> Observed recovery: factorization and inverse verified, factor difference 24, one iteration, round-trip PASSED, elapsed 0.000204 s. Key material masked.</figcaption></figure></div>
+<details><summary>Script development evidence (2 screenshots)</summary><div class="evidence"><figure><a href="screenshots/06_recovery_script_part1.webp" id="evidence-6"><img src="screenshots/06_recovery_script_part1.webp" alt="Recovery script in nano: bounded Fermat factorization and private-exponent calculation." loading="lazy"></a><figcaption><strong>Evidence 06.</strong> Recovery script in nano: bounded Fermat factorization and private-exponent calculation.</figcaption></figure><figure><a href="screenshots/07_recovery_script_part2.webp" id="evidence-7"><img src="screenshots/07_recovery_script_part2.webp" alt="Recovery script in nano: modular inverse and known-message round-trip validation." loading="lazy"></a><figcaption><strong>Evidence 07.</strong> Recovery script in nano: modular inverse and known-message round-trip validation.</figcaption></figure></div></details>
+<details><summary>Recovery script (Python)</summary><pre><code>#!/usr/bin/env python3
+&quot;&quot;&quot;Educational recovery of a deliberately weak RSA key in an authorized lab.
+No challenge-specific key material is embedded. Not production cryptography.
+&quot;&quot;&quot;
+from math import isqrt, gcd
+from time import perf_counter
+
+n = int(input(&quot;RSA modulus (n): &quot;))
+e = int(input(&quot;Public exponent (e): &quot;))
+
+print(f&quot;\n[+] RSA modulus size: {n.bit_length()} bits&quot;)
+start = perf_counter()
+a = isqrt(n)
+if a * a &lt; n:
+    a += 1
+
+for iteration in range(1, 1_000_001):
+    b_squared = a * a - n
+    b = isqrt(b_squared)
+    if b * b == b_squared:
+        p = a - b
+        q = a + b
+        if p &gt; 1 and p * q == n:
+            break
+    a += 1
+else:
+    raise RuntimeError(&quot;Factorization limit reached&quot;)
+
+print(f&quot;[+] Factor p: {p}&quot;)
+print(f&quot;[+] Factor q: {q}&quot;)
+print(f&quot;[+] Factorization verified: {p * q == n}&quot;)
+print(f&quot;[+] Factor difference: {abs(p - q)}&quot;)
+print(f&quot;[+] Iterations: {iteration}&quot;)
+
+phi = (p - 1) * (q - 1)
+assert gcd(e, phi) == 1
+
+d = pow(e, -1, phi)
+print(f&quot;[+] Euler totient: {phi}&quot;)
+print(f&quot;[+] Private exponent (d): {d}&quot;)
+print(f&quot;[+] Inverse verified: {(e * d) % phi == 1}&quot;)
+
+message = 42
+ciphertext = pow(message, e, n)
+recovered = pow(ciphertext, d, n)
+assert recovered == message
+print(&quot;[+] RSA round-trip validation: PASSED&quot;)
+print(f&quot;[+] Elapsed time: {perf_counter() - start:.6f} seconds&quot;)
+</code></pre><p><a href="scripts/rsa_recovery.py">Script source</a></p></details>
+</section>
+<section><h2>4. Restoration and post-recovery verification</h2>
+<p>The recovered private exponent was entered into the lab’s decryption interface, which reported “Files decrypted successfully!” Both restored .docx files appeared at approximately 37 KB and were identified as Microsoft Word 2007+.</p>
+<table><thead><tr><th>Recovered file</th><th>Validation</th></tr></thead><tbody><tr><td>school_report.docx</td><td>File type recognized; SHA-256 recorded; unzip -t passed</td></tr><tr><td>student_grades.docx</td><td>File type recognized; SHA-256 recorded; unzip -t passed; opened read-only in LibreOffice</td></tr></tbody></table>
+<p>Result: two of two identified documents restored, with no ZIP errors. The recovered grades document contained the challenge flag and the room reached 100% completion. ZIP/CRC checks establish container-level integrity; without original plaintext hashes, bit-for-bit equivalence cannot be established.</p>
+<div class="evidence"><figure><a href="screenshots/10_decryption_success.webp" id="evidence-10"><img src="screenshots/10_decryption_success.webp" alt="Lab decryption interface reports successful file decryption. Payment address masked." loading="lazy"></a><figcaption><strong>Evidence 10.</strong> Lab decryption interface reports successful file decryption. Payment address masked.</figcaption></figure><figure><a href="screenshots/11_document_integrity_validation.webp" id="evidence-11"><img src="screenshots/11_document_integrity_validation.webp" alt="Both restored files identified as Microsoft Word 2007+; SHA-256 hashes recorded and both ZIP tests report no errors." loading="lazy"></a><figcaption><strong>Evidence 11.</strong> Both restored files identified as Microsoft Word 2007+; SHA-256 hashes recorded and both ZIP tests report no errors.</figcaption></figure><figure><a href="screenshots/12_recovered_document.webp" id="evidence-12"><img src="screenshots/12_recovered_document.webp" alt="Recovered student grades document opens read-only in LibreOffice Writer. Student records and both flag occurrences masked." loading="lazy"></a><figcaption><strong>Evidence 12.</strong> Recovered student grades document opens read-only in LibreOffice Writer. Student records and both flag occurrences masked.</figcaption></figure><figure><a href="screenshots/13_room_completion.webp" id="evidence-13"><img src="screenshots/13_room_completion.webp" alt="TryHackMe confirms 100% room completion." loading="lazy"></a><figcaption><strong>Evidence 13.</strong> TryHackMe confirms 100% room completion.</figcaption></figure></div>
+</section>
+<section><h2>5. Root cause and business risk</h2>
+<table><thead><tr><th>Finding</th><th>Evidence and implications</th></tr></thead><tbody><tr><td>Cryptographic weakness — confirmed</td><td>128-bit modulus and prime difference of 24 allowed immediate factorization. This explains recoverability, not the original compromise.</td></tr><tr><td>Residual debug artifacts — confirmed</td><td>Public RSA parameters and a file named encrypted_aes_key.bin were available under /tmp. Public parameters are not normally confidential; their combination with weak key generation enabled the recovery analysis.</td></tr><tr><td>Original incident cause — unknown</td><td>No process tree, initial-access evidence, persistence artifacts or threat-intelligence attribution was collected.</td></tr></tbody></table>
+<p>The demonstrated impact is loss and recovery of availability for two school documents. Potential production consequences include operational disruption, missed reporting deadlines, restoration costs, and reputational harm. Access to or exfiltration of student records by the attacker was not proven.</p>
+</section>
+<section><h2>6. SOC detection and response</h2>
+<table><thead><tr><th>Use case</th><th>Telemetry and proposed detection</th></tr></thead><tbody><tr><td>Mass encryption</td><td>EDR/file audit events: rapid writes, renames or creation of .enc files across multiple documents by the same process.</td></tr><tr><td>Ransomware artifacts</td><td>EDR process and file telemetry: unexpected ransom-note creation, unusual temporary-file artifacts or document changes correlated in time.</td></tr><tr><td>Incident scope</td><td>Correlate process ancestry, user identity, host, timestamps, file paths and hashes across endpoints; investigate network activity and possible exfiltration separately.</td></tr></tbody></table>
+<p>In production: isolate affected systems, preserve volatile and disk evidence where practical, contain the threat, identify the execution chain and scope, and restore only to a clean environment. Tune alert thresholds against legitimate bulk document operations. These are proposed detection and response activities; no live SOC rules or alerts were tested.</p>
+</section>
+<section><h2>7. Corrective controls and retest criteria</h2>
+<table><thead><tr><th>Priority / owner</th><th>Recommended control</th><th>Validation criterion</th></tr></thead><tbody><tr><td>P1 / Incident response</td><td>Contain affected systems and preserve evidence; identify and eradicate the confirmed threat.</td><td>Scope documented; evidence integrity recorded; no recurrence on monitored systems.</td></tr><tr><td>P1 / IT operations</td><td>Maintain immutable or offline backups and tested recovery procedures.</td><td>Restore representative documents in isolation and verify known-good hashes and recovery objectives.</td></tr><tr><td>P2 / Security engineering</td><td>Apply least privilege, application allowlisting, endpoint monitoring, patch management and segmentation.</td><td>Simulated unauthorized mass file modifications are blocked or generate actionable alerts.</td></tr><tr><td>P2 / Application security</td><td>For legitimate applications, use vetted cryptographic libraries, policy-approved RSA key sizes and secure prime generation; remove unnecessary debug artifacts.</td><td>Cryptographic configuration and release reviews reject weak keys and unauthorized sensitive debug output.</td></tr></tbody></table>
+<p>Framework alignment: MITRE ATT&amp;CK T1486 (observed simulated impact); NIST CSF 2.0 DE.CM (monitoring), RS.MI (mitigation), RC.RP (recovery plan execution). Control mapping is illustrative, not an assessment of organizational compliance.</p>
+</section>
+<section><h2>8. Limitations and references</h2>
+<p>Results are specific to the deliberately weak lab key. The script is bounded and is not a general recovery tool for modern RSA or unrelated ransomware. No initial access, malware persistence, exfiltration, production logging, or actual remediation implementation was assessed. All 13 supplied captures are included; crops and opaque masks remove challenge key material, the flag and student data. The original screenshots remain unchanged.</p>
+<p><a href="https://tryhackme.com/room/hfb1darkmatter">TryHackMe DarkMatter</a> · <a href="https://attack.mitre.org/techniques/T1486/">MITRE ATT&amp;CK T1486</a> · <a href="https://www.nist.gov/cyberframework">NIST Cybersecurity Framework</a> · <a href="https://www.cisa.gov/stopransomware/ransomware-guide">CISA StopRansomware Guide</a></p>
+</section>
+<footer>Authorized educational assessment · Proposed controls, not a production audit.</footer></main></body></html>
