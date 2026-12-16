@@ -26,15 +26,11 @@ The console records successful SMB authentication, a PowerShell-targeted executi
 
 [![E02 — Authenticated remote execution](evidence/02-authenticated-session.png)](evidence/02-authenticated-session.png)
 
-*Full frame, 1023 × 919 px; targeted redactions.*
-
 ### E04 — Privilege and session validation
 
 The active session is listed as NT AUTHORITY\SYSTEM. This confirms effective SYSTEM privileges; no separate privilege-escalation step was observed.
 
 [![E04 — Privilege and session validation](evidence/04-session-privileges.png)](evidence/04-session-privileges.png)
-
-*Full frame, 1022 × 919 px; targeted redactions.*
 
 ### E05 — Domain controller discovery
 
@@ -42,15 +38,11 @@ Domain enumeration returns a domain FQDN, NetBIOS name and a domain controller a
 
 [![E05 — Domain controller discovery](evidence/05-domain-discovery.png)](evidence/05-domain-discovery.png)
 
-*Full frame, 1022 × 923 px; targeted redactions.*
-
 ### E08 — Process discovery and migration
 
 The process listing identifies the 64-bit LSASS process; the console reports successful migration into that process. The screenshot does not establish the specific injection primitive or a persistence mechanism.
 
 [![E08 — Process discovery and migration](evidence/08-process-migration.png)](evidence/08-process-migration.png)
-
-*Full frame, 1393 × 1263 px; no redaction needed.*
 
 ### E09 — Credential exposure
 
@@ -58,15 +50,11 @@ Nine account records were returned, including privileged, domain and machine-acc
 
 [![E09 — Credential exposure](evidence/09-credential-exposure.png)](evidence/09-credential-exposure.png)
 
-*Full frame, 1396 × 1265 px; targeted redactions.*
-
 ### E10 — Password strength validation
 
 A public lookup service reported one matching NTLM value and recovered a plaintext result. Both the submitted hash and the recovered value are masked. No production credentials were used or should be uploaded to such services.
 
 [![E10 — Password strength validation](evidence/10-password-audit.png)](evidence/10-password-audit.png)
-
-*Full frame, 2048 × 671 px; targeted redactions.*
 
 ### E11 — Unsecured credential storage
 
@@ -74,23 +62,17 @@ The console found a text file in an installed-application directory and displaye
 
 [![E11 — Unsecured credential storage](evidence/11-plaintext-secret.png)](evidence/11-plaintext-secret.png)
 
-*Full frame, 1398 × 1265 px; targeted redactions.*
-
 ### E12 — Sensitive web-root data
 
 Another text file was located in an IIS web-root directory and read locally. HTTP reachability, internet exposure and subsequent access were not tested.
 
 [![E12 — Sensitive web-root data](evidence/12-webroot-data.png)](evidence/12-webroot-data.png)
 
-*Full frame, 1398 × 1262 px; targeted redactions.*
-
 ### E13 — Room completion
 
 The room interface displays 100% completion. The profile avatar is masked; completion is independently supported by this screenshot.
 
 [![E13 — Room completion](evidence/13-room-completion.png)](evidence/13-room-completion.png)
-
-*Full frame, 1142 × 474 px; targeted redactions.*
 
 ## References
 
