@@ -1,0 +1,106 @@
+[
+  {
+    "id": "E01",
+    "file": "evidence/01-metasploit-initialization.png",
+    "width": 1022,
+    "height": 918,
+    "redacted": false,
+    "sha256": "68b1cd3bb46456c9a24fe4ce7022e0afeb430364f464eacfe7f73f6c73b5eb31"
+  },
+  {
+    "id": "E02",
+    "file": "evidence/02-authenticated-session.png",
+    "width": 1023,
+    "height": 919,
+    "redacted": true,
+    "sha256": "362574b8a97c484db813d4377e91ae01f002db6cb0f7539df84df1d1560890db"
+  },
+  {
+    "id": "E03",
+    "file": "evidence/03-system-information.png",
+    "width": 1022,
+    "height": 925,
+    "redacted": true,
+    "sha256": "df6f24533cbfd51b716d2722f368cc431cd6e643741dc2afc3d2ade335cade61"
+  },
+  {
+    "id": "E04",
+    "file": "evidence/04-session-privileges.png",
+    "width": 1022,
+    "height": 919,
+    "redacted": true,
+    "sha256": "a10145ad2f40347830864b8ff923681fb6cd611f8318508495a932f36542c49b"
+  },
+  {
+    "id": "E05",
+    "file": "evidence/05-domain-discovery.png",
+    "width": 1022,
+    "height": 923,
+    "redacted": true,
+    "sha256": "8df0c5d105a944480e407d21aa750263e263ac3657e463d5c1ce5f4765357d14"
+  },
+  {
+    "id": "E06",
+    "file": "evidence/06-windows-shell.png",
+    "width": 1020,
+    "height": 928,
+    "redacted": true,
+    "sha256": "1557fc9d13c809c0893988e943d845c73c739b240febeff134f31c4e1426ec17"
+  },
+  {
+    "id": "E07",
+    "file": "evidence/07-directory-enumeration.png",
+    "width": 1020,
+    "height": 921,
+    "redacted": true,
+    "sha256": "f7a8728f7384de9f0c7a809b47f8e72e43939704498f93d313591fa6e0229900"
+  },
+  {
+    "id": "E08",
+    "file": "evidence/08-process-migration.png",
+    "width": 1393,
+    "height": 1263,
+    "redacted": false,
+    "sha256": "1556c916fe02eb13bba54a56c34ea581152915447e047a232fe326e06dac1452"
+  },
+  {
+    "id": "E09",
+    "file": "evidence/09-credential-exposure.png",
+    "width": 1396,
+    "height": 1265,
+    "redacted": true,
+    "sha256": "13828db8d38734f2255d5d33c96b8fde840df46dc1ffd9232b2658b22ba90606"
+  },
+  {
+    "id": "E10",
+    "file": "evidence/10-password-audit.png",
+    "width": 2048,
+    "height": 671,
+    "redacted": true,
+    "sha256": "e9fa6898d1252cb78eaad2708b131a13bcab218334c583032cf110e1ae6c813c"
+  },
+  {
+    "id": "E11",
+    "file": "evidence/11-plaintext-secret.png",
+    "width": 1398,
+    "height": 1265,
+    "redacted": true,
+    "sha256": "cb8d739f84e04e7c49b0126fef9edb9fc2cafd0780323b6c78cf4921922395ee"
+  },
+  {
+    "id": "E12",
+    "file": "evidence/12-webroot-data.png",
+    "width": 1398,
+    "height": 1262,
+    "redacted": true,
+    "sha256": "a72aa0ad1a54c0809a1fd27087f32fe1b49a20797ebfe28bc29c1c6f723ec6b1"
+  },
+  {
+    "id": "E13",
+    "file": "evidence/13-room-completion.png",
+    "width": 1142,
+    "height": 474,
+    "redacted": true,
+    "sha256": "b2ce259b611963d43f7ac54c65568d1a69688fafd794b3f8041aa024e31d08a9"
+  }
+]
