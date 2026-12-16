@@ -9,3 +9,5 @@ Authorized TryHackMe case study by Ilya Reish. Two of two identified documents r
 - [Python RSA recovery script](scripts/rsa_recovery.py)
 
 The technical report includes all 13 sanitized screenshots and differentiates observed results from hypothetical impact and proposed controls. No challenge-specific key values or flags are embedded in the script or report text.
+
+[Figure and evidence cross-reference](Figure_Index.md)

@@ -13,11 +13,11 @@ Verified target availability, compared login outcomes, evaluated recovery-token 
 
 ![ICMP connectivity and HTTP 200 availability check.](screenshots/01_lab_envoronment_hosts_configuration.webp)
 
-*Evidence 01 — ICMP connectivity and HTTP 200 availability check.*
+*Figure 01 — ICMP connectivity and HTTP 200 availability check.*
 
 ![VulnApp landing page identifies the three authentication test surfaces.](screenshots/02_target_application_landing.webp)
 
-*Evidence 02 — VulnApp landing page identifies the three authentication test surfaces.*
+*Figure 02 — VulnApp landing page identifies the three authentication test surfaces.*
 
 F-01 · Medium · Confirmed
 
@@ -39,33 +39,33 @@ Control mapping: CWE-204; NIST CSF PR.AA, DE.CM
 
 ![Repeater reproduces the invalid-account response (HTTP 200).](screenshots/06_burp_http_response.webp)
 
-*Evidence 06 — Repeater reproduces the invalid-account response (HTTP 200).*
+*Figure 03 — Repeater reproduces the invalid-account response (HTTP 200).*
 
 ![Manual verification returns Invalid password instead of Email does not exist; HTTP 200 remains unchanged.](screenshots/09_valid_email_verification.webp)
 
-*Evidence 09 — Manual verification returns Invalid password instead of Email does not exist; HTTP 200 remains unchanged.*
+*Figure 04 — Manual verification returns Invalid password instead of Email does not exist; HTTP 200 remains unchanged.*
 
 **Additional evidence (5 captures)**
 
 ![Login UI reveals that the submitted email does not exist.](screenshots/04_verbose_login.webp)
 
-*Evidence 04 — Login UI reveals that the submitted email does not exist.*
+*Figure 05 — Login UI reveals that the submitted email does not exist.*
 
 ![Duplicate of the preceding login UI capture (retained for inventory completeness).](screenshots/05_invalid_email.webp)
 
-*Evidence 05 — Duplicate of the preceding login UI capture (retained for inventory completeness).*
+*Figure 06 — Duplicate of the preceding login UI capture (retained for inventory completeness).*
 
 ![Proxy history confirms HTTP 200 with an application-level invalid-account response.](screenshots/06_burp_http_request.webp)
 
-*Evidence 06 — Proxy history confirms HTTP 200 with an application-level invalid-account response.*
+*Figure 07 — Proxy history confirms HTTP 200 with an application-level invalid-account response.*
 
 ![Lab-provided Python automation examined in the AttackBox editor; not original authored tooling.](screenshots/07_enumeration_script.webp)
 
-*Evidence 07 — Lab-provided Python automation examined in the AttackBox editor; not original authored tooling.*
+*Figure 08 — Lab-provided Python automation examined in the AttackBox editor; not original authored tooling.*
 
 ![Enumeration run reports a candidate account; all candidate identifiers are masked.](screenshots/08_enumeration_results.webp)
 
-*Evidence 08 — Enumeration run reports a candidate account; all candidate identifiers are masked.*
+*Figure 09 — Enumeration run reports a candidate account; all candidate identifiers are masked.*
 
 F-02 · High · Confirmed
 
@@ -87,33 +87,33 @@ Control mapping: CWE-640; CWE-307; NIST CSF PR.AA, DE.AE
 
 ![Reset validation anomaly: HTTP 200 response measured 1,127 bytes versus 1,068-byte comparison responses; successful response exposed a new password (masked).](screenshots/13_token_analysis_results.webp)
 
-*Evidence 13 — Reset validation anomaly: HTTP 200 response measured 1,127 bytes versus 1,068-byte comparison responses; successful response exposed a new password (masked).*
+*Figure 10 — Reset validation anomaly: HTTP 200 response measured 1,127 bytes versus 1,068-byte comparison responses; successful response exposed a new password (masked).*
 
 ![Browser confirms access to the administrative dashboard; challenge flag masked.](screenshots/15_authentication_dashboard.webp)
 
-*Evidence 15 — Browser confirms access to the administrative dashboard; challenge flag masked.*
+*Figure 11 — Browser confirms access to the administrative dashboard; challenge flag masked.*
 
 **Additional evidence (5 captures)**
 
 ![Password recovery workflow displays a reset-link confirmation.](screenshots/10_password_reset_request.webp)
 
-*Evidence 10 — Password recovery workflow displays a reset-link confirmation.*
+*Figure 12 — Password recovery workflow displays a reset-link confirmation.*
 
 ![Controlled lab token dataset generation reports 101 candidates.](screenshots/11_token_wordlist.webp)
 
-*Evidence 11 — Controlled lab token dataset generation reports 101 candidates.*
+*Figure 13 — Controlled lab token dataset generation reports 101 candidates.*
 
 ![Intruder configuration shows the bounded 101-candidate lab test.](screenshots/12_intruder_token_configuration.webp)
 
-*Evidence 12 — Intruder configuration shows the bounded 101-candidate lab test.*
+*Figure 14 — Intruder configuration shows the bounded 101-candidate lab test.*
 
 ![Authentication response records a successful login with administrative status.](screenshots/14_password_reset_form-0.webp)
 
-*Evidence 14 — Authentication response records a successful login with administrative status.*
+*Figure 15 — Authentication response records a successful login with administrative status.*
 
 ![Dashboard HTTP response confirms administrative access; flag masked.](screenshots/14_password_reset_form.webp)
 
-*Evidence 14 — Dashboard HTTP response confirms administrative access; flag masked.*
+*Figure 16 — Dashboard HTTP response confirms administrative access; flag masked.*
 
 F-03 · High · Confirmed
 
@@ -135,45 +135,45 @@ Control mapping: CWE-521; CWE-307; MITRE ATT&CK T1110.001; NIST CSF PR.AA
 
 ![Successful response (HTTP 200; 224 bytes) among HTTP 401 responses (724 bytes). All encoded candidate credentials masked.](screenshots/20_intruder_password_results.webp)
 
-*Evidence 20 — Successful response (HTTP 200; 224 bytes) among HTTP 401 responses (724 bytes). All encoded candidate credentials masked.*
+*Figure 17 — Successful response (HTTP 200; 224 bytes) among HTTP 401 responses (724 bytes). All encoded candidate credentials masked.*
 
 ![Hydra independently reports one valid credential pair; credential values masked.](screenshots/22_hydra_results.webp)
 
-*Evidence 22 — Hydra independently reports one valid credential pair; credential values masked.*
+*Figure 18 — Hydra independently reports one valid credential pair; credential values masked.*
 
 **Additional evidence (8 captures)**
 
 ![Browser requests HTTP Basic Authentication credentials and warns that the connection is not private.](screenshots/16_basic_authentication.webp)
 
-*Evidence 16 — Browser requests HTTP Basic Authentication credentials and warns that the connection is not private.*
+*Figure 19 — Browser requests HTTP Basic Authentication credentials and warns that the connection is not private.*
 
 ![Authorization header encoding inspected in Burp; credential and cookie values masked.](screenshots/18_intruder_password_configuration-1.webp)
 
-*Evidence 18 — Authorization header encoding inspected in Burp; credential and cookie values masked.*
+*Figure 20 — Authorization header encoding inspected in Burp; credential and cookie values masked.*
 
 ![Controlled credential test configuration shows 499 candidate requests.](screenshots/18_intruder_password_configuration-2.webp)
 
-*Evidence 18 — Controlled credential test configuration shows 499 candidate requests.*
+*Figure 21 — Controlled credential test configuration shows 499 candidate requests.*
 
 ![Credential representation uses Base64 encoding, not encryption.](screenshots/18_intruder_password_configuration-3.webp)
 
-*Evidence 18 — Credential representation uses Base64 encoding, not encryption.*
+*Figure 22 — Credential representation uses Base64 encoding, not encryption.*
 
 ![Final configuration evidence for the controlled Basic Authentication test.](screenshots/18_intruder_password_configuration-4.webp)
 
-*Evidence 18 — Final configuration evidence for the controlled Basic Authentication test.*
+*Figure 23 — Final configuration evidence for the controlled Basic Authentication test.*
 
 ![Payload-processing configuration confirms that the test matched the protocol encoding.](screenshots/19_payload_processing_rules.webp)
 
-*Evidence 19 — Payload-processing configuration confirms that the test matched the protocol encoding.*
+*Figure 24 — Payload-processing configuration confirms that the test matched the protocol encoding.*
 
 ![Independent inspection of the successful request confirms its decoded credential representation; secret masked.](screenshots/20_intruder_password_results-1.webp)
 
-*Evidence 20 — Independent inspection of the successful request confirms its decoded credential representation; secret masked.*
+*Figure 25 — Independent inspection of the successful request confirms its decoded credential representation; secret masked.*
 
 ![Protected resource reached in the browser; challenge flag masked.](screenshots/21_basic_auth_dashboard.webp)
 
-*Evidence 21 — Protected resource reached in the browser; challenge flag masked.*
+*Figure 26 — Protected resource reached in the browser; challenge flag masked.*
 
 F-04 · High · Confirmed
 
@@ -195,7 +195,7 @@ Control mapping: CWE-319; NIST CSF PR.DS
 
 ![Basic Authentication request over HTTP and HTTP 401 response; authorization and session values masked.](screenshots/17_authorization_header.webp)
 
-*Evidence 17 — Basic Authentication request over HTTP and HTTP 401 response; authorization and session values masked.*
+*Figure 27 — Basic Authentication request over HTTP and HTTP 401 response; authorization and session values masked.*
 
 ## Detection and remediation priorities
 
@@ -217,7 +217,7 @@ Evidence: 28 uploaded files, including one exact duplicate (04/05); 27 unique ca
 
 ![TryHackMe records 100% completion of all seven room tasks.](screenshots/23_room_completion.webp)
 
-*Evidence 23 — TryHackMe records 100% completion of all seven room tasks.*
+*Figure 28 — TryHackMe records 100% completion of all seven room tasks.*
 
 ## References
 

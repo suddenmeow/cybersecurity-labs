@@ -13,17 +13,17 @@ The desktop contained school_report.docx.enc and student_grades.docx.enc, both d
 
 Evidence handling: hashes are recorded in the screenshots; original ciphertext copies and a forensic image were not collected in the documented workflow.
 
-![Evidence 01: Initial desktop: two encrypted documents and a ransomware note. The separate color-management authentication prompt is unrelated per the room brief.](screenshots/01_ransomware_notification.webp)
+![Figure 01: Initial desktop: two encrypted documents and a ransomware note. The separate color-management authentication prompt is unrelated per the room brief.](screenshots/01_ransomware_notification.webp)
 
-*Evidence 01. Initial desktop: two encrypted documents and a ransomware note. The separate color-management authentication prompt is unrelated per the room brief.*
+*Figure 01. Initial desktop: two encrypted documents and a ransomware note. The separate color-management authentication prompt is unrelated per the room brief.*
 
-![Evidence 02: Initial file inventory, UTC timestamp and SHA-256 hashes of both encrypted documents. File-type signatures are heuristic, not proof of the encryption algorithm.](screenshots/02_encrypted_file_inventory.webp)
+![Figure 02: Initial file inventory, UTC timestamp and SHA-256 hashes of both encrypted documents. File-type signatures are heuristic, not proof of the encryption algorithm.](screenshots/02_encrypted_file_inventory.webp)
 
-*Evidence 02. Initial file inventory, UTC timestamp and SHA-256 hashes of both encrypted documents. File-type signatures are heuristic, not proof of the encryption algorithm.*
+*Figure 02. Initial file inventory, UTC timestamp and SHA-256 hashes of both encrypted documents. File-type signatures are heuristic, not proof of the encryption algorithm.*
 
-![Evidence 03: TryHackMe scenario and authorized recovery objective. Source: TryHackMe DarkMatter room brief.](screenshots/03_room_scope.webp)
+![Figure 03: TryHackMe scenario and authorized recovery objective. Source: TryHackMe DarkMatter room brief.](screenshots/03_room_scope.webp)
 
-*Evidence 03. TryHackMe scenario and authorized recovery objective. Source: TryHackMe DarkMatter room brief.*
+*Figure 03. TryHackMe scenario and authorized recovery objective. Source: TryHackMe DarkMatter room brief.*
 
 ## 2. Artifact discovery and hypothesis
 
@@ -31,17 +31,17 @@ Observation: /tmp contained public_key.txt (50 bytes) and encrypted_aes_key.bin 
 
 Hypothesis: the weak RSA modulus and accessible artifacts may allow private-exponent reconstruction and restoration of encrypted documents. The encrypted AES key filename supports a hybrid-encryption interpretation; the AES mode, padding and key-unwrapping implementation were not independently inspected.
 
-![Evidence 04: Discovery of public_key.txt (50 bytes) and encrypted_aes_key.bin (16 bytes) under /tmp; public exponent 65537. Challenge modulus masked.](screenshots/04_debug_artifacts.webp)
+![Figure 04: Discovery of public_key.txt (50 bytes) and encrypted_aes_key.bin (16 bytes) under /tmp; public exponent 65537. Challenge modulus masked.](screenshots/04_debug_artifacts.webp)
 
-*Evidence 04. Discovery of public_key.txt (50 bytes) and encrypted_aes_key.bin (16 bytes) under /tmp; public exponent 65537. Challenge modulus masked.*
+*Figure 04. Discovery of public_key.txt (50 bytes) and encrypted_aes_key.bin (16 bytes) under /tmp; public exponent 65537. Challenge modulus masked.*
 
-![Evidence 05: Python 3.12.3 confirms a 128-bit RSA modulus; challenge-specific value masked.](screenshots/05_rsa_modulus_analysis.webp)
+![Figure 05: Python 3.12.3 confirms a 128-bit RSA modulus; challenge-specific value masked.](screenshots/05_rsa_modulus_analysis.webp)
 
-*Evidence 05. Python 3.12.3 confirms a 128-bit RSA modulus; challenge-specific value masked.*
+*Figure 05. Python 3.12.3 confirms a 128-bit RSA modulus; challenge-specific value masked.*
 
-![Evidence 08: Dedicated analysis directory created and recovery script prepared; challenge modulus masked.](screenshots/08_script_setup.webp)
+![Figure 06: Dedicated analysis directory created and recovery script prepared; challenge modulus masked.](screenshots/08_script_setup.webp)
 
-*Evidence 08. Dedicated analysis directory created and recovery script prepared; challenge modulus masked.*
+*Figure 06. Dedicated analysis directory created and recovery script prepared; challenge modulus masked.*
 
 ## 3. Cryptographic analysis and validation
 
@@ -61,17 +61,17 @@ Finding: small modulus size and closely spaced primes made this RSA key readily 
 
 The script was prepared with AI assistance and executed in the lab by the author. The repository copy reproduces the lab algorithm without hardcoded key parameters; comments and a docstring have been cleaned up. It is educational recovery tooling, not a general decryptor.
 
-![Evidence 09: Observed recovery: factorization and inverse verified, factor difference 24, one iteration, round-trip PASSED, elapsed 0.000204 s. Key material masked.](screenshots/09_key_recovery_validation.webp)
+![Figure 07: Observed recovery: factorization and inverse verified, factor difference 24, one iteration, round-trip PASSED, elapsed 0.000204 s. Key material masked.](screenshots/09_key_recovery_validation.webp)
 
-*Evidence 09. Observed recovery: factorization and inverse verified, factor difference 24, one iteration, round-trip PASSED, elapsed 0.000204 s. Key material masked.*
+*Figure 07. Observed recovery: factorization and inverse verified, factor difference 24, one iteration, round-trip PASSED, elapsed 0.000204 s. Key material masked.*
 
-![Evidence 06: Recovery script in nano: bounded Fermat factorization and private-exponent calculation.](screenshots/06_recovery_script_part1.webp)
+![Figure 08: Recovery script in nano: bounded Fermat factorization and private-exponent calculation.](screenshots/06_recovery_script_part1.webp)
 
-*Evidence 06. Recovery script in nano: bounded Fermat factorization and private-exponent calculation.*
+*Figure 08. Recovery script in nano: bounded Fermat factorization and private-exponent calculation.*
 
-![Evidence 07: Recovery script in nano: modular inverse and known-message round-trip validation.](screenshots/07_recovery_script_part2.webp)
+![Figure 09: Recovery script in nano: modular inverse and known-message round-trip validation.](screenshots/07_recovery_script_part2.webp)
 
-*Evidence 07. Recovery script in nano: modular inverse and known-message round-trip validation.*
+*Figure 09. Recovery script in nano: modular inverse and known-message round-trip validation.*
 
 <details>
 <summary>Recovery script (Python)</summary>
@@ -142,21 +142,21 @@ The recovered private exponent was entered into the lab’s decryption interface
 
 Result: two of two identified documents restored, with no ZIP errors. The recovered grades document contained the challenge flag and the room reached 100% completion. ZIP/CRC checks establish container-level integrity; without original plaintext hashes, bit-for-bit equivalence cannot be established.
 
-![Evidence 10: Lab decryption interface reports successful file decryption. Payment address masked.](screenshots/10_decryption_success.webp)
+![Figure 10: Lab decryption interface reports successful file decryption. Payment address masked.](screenshots/10_decryption_success.webp)
 
-*Evidence 10. Lab decryption interface reports successful file decryption. Payment address masked.*
+*Figure 10. Lab decryption interface reports successful file decryption. Payment address masked.*
 
-![Evidence 11: Both restored files identified as Microsoft Word 2007+; SHA-256 hashes recorded and both ZIP tests report no errors.](screenshots/11_document_integrity_validation.webp)
+![Figure 11: Both restored files identified as Microsoft Word 2007+; SHA-256 hashes recorded and both ZIP tests report no errors.](screenshots/11_document_integrity_validation.webp)
 
-*Evidence 11. Both restored files identified as Microsoft Word 2007+; SHA-256 hashes recorded and both ZIP tests report no errors.*
+*Figure 11. Both restored files identified as Microsoft Word 2007+; SHA-256 hashes recorded and both ZIP tests report no errors.*
 
-![Evidence 12: Recovered student grades document opens read-only in LibreOffice Writer. Student records and both flag occurrences masked.](screenshots/12_recovered_document.webp)
+![Figure 12: Recovered student grades document opens read-only in LibreOffice Writer. Student records and both flag occurrences masked.](screenshots/12_recovered_document.webp)
 
-*Evidence 12. Recovered student grades document opens read-only in LibreOffice Writer. Student records and both flag occurrences masked.*
+*Figure 12. Recovered student grades document opens read-only in LibreOffice Writer. Student records and both flag occurrences masked.*
 
-![Evidence 13: TryHackMe confirms 100% room completion.](screenshots/13_room_completion.webp)
+![Figure 13: TryHackMe confirms 100% room completion.](screenshots/13_room_completion.webp)
 
-*Evidence 13. TryHackMe confirms 100% room completion.*
+*Figure 13. TryHackMe confirms 100% room completion.*
 
 ## 5. Root cause and business risk
 

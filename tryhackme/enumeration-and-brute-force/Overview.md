@@ -21,11 +21,11 @@ Differential login messages disclosed account existence; one candidate was manua
 
 ![Repeater reproduces the invalid-account response (HTTP 200).](screenshots/06_burp_http_response.webp)
 
-*Evidence 06 — Repeater reproduces the invalid-account response (HTTP 200).*
+*Figure 01 — Repeater reproduces the invalid-account response (HTTP 200).*
 
 ![Manual verification returns Invalid password instead of Email does not exist; HTTP 200 remains unchanged.](screenshots/09_valid_email_verification.webp)
 
-*Evidence 09 — Manual verification returns Invalid password instead of Email does not exist; HTTP 200 remains unchanged.*
+*Figure 02 — Manual verification returns Invalid password instead of Email does not exist; HTTP 200 remains unchanged.*
 
 F-02 · High
 
@@ -39,7 +39,7 @@ Low-entropy reset tokens and a password-disclosing response enabled administrati
 
 ![Browser confirms access to the administrative dashboard; challenge flag masked.](screenshots/15_authentication_dashboard.webp)
 
-*Evidence 15 — Browser confirms access to the administrative dashboard; challenge flag masked.*
+*Figure 03 — Browser confirms access to the administrative dashboard; challenge flag masked.*
 
 F-03 · High
 
@@ -53,7 +53,7 @@ A common password granted access; Burp and Hydra independently validated the wea
 
 ![Successful response (HTTP 200; 224 bytes) among HTTP 401 responses (724 bytes). All encoded candidate credentials masked.](screenshots/20_intruder_password_results.webp)
 
-*Evidence 20 — Successful response (HTTP 200; 224 bytes) among HTTP 401 responses (724 bytes). All encoded candidate credentials masked.*
+*Figure 04 — Successful response (HTTP 200; 224 bytes) among HTTP 401 responses (724 bytes). All encoded candidate credentials masked.*
 
 F-04 · High
 
@@ -67,7 +67,7 @@ Credentials and session identifiers traveled over HTTP.
 
 ![Basic Authentication request over HTTP and HTTP 401 response; authorization and session values masked.](screenshots/17_authorization_header.webp)
 
-*Evidence 17 — Basic Authentication request over HTTP and HTTP 401 response; authorization and session values masked.*
+*Figure 05 — Basic Authentication request over HTTP and HTTP 401 response; authorization and session values masked.*
 
 ## Outcome
 
@@ -75,7 +75,7 @@ Prioritize secure recovery, privileged credential protection and encrypted trans
 
 ![TryHackMe records 100% completion of all seven room tasks.](screenshots/23_room_completion.webp)
 
-*Evidence 23 — TryHackMe records 100% completion of all seven room tasks.*
+*Figure 06 — TryHackMe records 100% completion of all seven room tasks.*
 
 Risk ratings are qualitative. Production impact and detection recommendations are hypothetical; all testing was confined to the lab. Evidence is cropped and irreversibly redacted.
 

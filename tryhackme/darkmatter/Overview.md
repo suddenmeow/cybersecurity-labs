@@ -11,13 +11,13 @@ Recovered two ransomware-encrypted school documents in an authorized TryHackMe l
 
 Tools: Ubuntu terminal, Python 3.12.3, SHA-256, file, unzip and LibreOffice Writer.
 
-![Evidence 01: Initial desktop: two encrypted documents and a ransomware note. The separate color-management authentication prompt is unrelated per the room brief.](screenshots/01_ransomware_notification.webp)
+![Figure 01: Initial desktop: two encrypted documents and a ransomware note. The separate color-management authentication prompt is unrelated per the room brief.](screenshots/01_ransomware_notification.webp)
 
-*Evidence 01. Initial desktop: two encrypted documents and a ransomware note. The separate color-management authentication prompt is unrelated per the room brief.*
+*Figure 01. Initial desktop: two encrypted documents and a ransomware note. The separate color-management authentication prompt is unrelated per the room brief.*
 
-![Evidence 02: Initial file inventory, UTC timestamp and SHA-256 hashes of both encrypted documents. File-type signatures are heuristic, not proof of the encryption algorithm.](screenshots/02_encrypted_file_inventory.webp)
+![Figure 02: Initial file inventory, UTC timestamp and SHA-256 hashes of both encrypted documents. File-type signatures are heuristic, not proof of the encryption algorithm.](screenshots/02_encrypted_file_inventory.webp)
 
-*Evidence 02. Initial file inventory, UTC timestamp and SHA-256 hashes of both encrypted documents. File-type signatures are heuristic, not proof of the encryption algorithm.*
+*Figure 02. Initial file inventory, UTC timestamp and SHA-256 hashes of both encrypted documents. File-type signatures are heuristic, not proof of the encryption algorithm.*
 
 ## Technical finding — weak RSA implementation
 
@@ -25,13 +25,13 @@ Root cause of recoverability: a 128-bit RSA modulus with prime factors only 24 a
 
 The public exponent was 65537; its value was not the weakness. Public-key disclosure is normal for RSA, but the weak modulus made the private exponent recoverable. Initial ransomware access and execution causes remain unknown.
 
-![Evidence 05: Python 3.12.3 confirms a 128-bit RSA modulus; challenge-specific value masked.](screenshots/05_rsa_modulus_analysis.webp)
+![Figure 03: Python 3.12.3 confirms a 128-bit RSA modulus; challenge-specific value masked.](screenshots/05_rsa_modulus_analysis.webp)
 
-*Evidence 05. Python 3.12.3 confirms a 128-bit RSA modulus; challenge-specific value masked.*
+*Figure 03. Python 3.12.3 confirms a 128-bit RSA modulus; challenge-specific value masked.*
 
-![Evidence 09: Observed recovery: factorization and inverse verified, factor difference 24, one iteration, round-trip PASSED, elapsed 0.000204 s. Key material masked.](screenshots/09_key_recovery_validation.webp)
+![Figure 04: Observed recovery: factorization and inverse verified, factor difference 24, one iteration, round-trip PASSED, elapsed 0.000204 s. Key material masked.](screenshots/09_key_recovery_validation.webp)
 
-*Evidence 09. Observed recovery: factorization and inverse verified, factor difference 24, one iteration, round-trip PASSED, elapsed 0.000204 s. Key material masked.*
+*Figure 04. Observed recovery: factorization and inverse verified, factor difference 24, one iteration, round-trip PASSED, elapsed 0.000204 s. Key material masked.*
 
 ## Recovery and business impact
 
@@ -39,13 +39,13 @@ Both documents were restored using the lab’s decryption interface. File-type c
 
 In a real school, ransomware could interrupt access to educational records, delay operations and create recovery costs. Confidentiality loss or exfiltration was not demonstrated.
 
-![Evidence 10: Lab decryption interface reports successful file decryption. Payment address masked.](screenshots/10_decryption_success.webp)
+![Figure 05: Lab decryption interface reports successful file decryption. Payment address masked.](screenshots/10_decryption_success.webp)
 
-*Evidence 10. Lab decryption interface reports successful file decryption. Payment address masked.*
+*Figure 05. Lab decryption interface reports successful file decryption. Payment address masked.*
 
-![Evidence 11: Both restored files identified as Microsoft Word 2007+; SHA-256 hashes recorded and both ZIP tests report no errors.](screenshots/11_document_integrity_validation.webp)
+![Figure 06: Both restored files identified as Microsoft Word 2007+; SHA-256 hashes recorded and both ZIP tests report no errors.](screenshots/11_document_integrity_validation.webp)
 
-*Evidence 11. Both restored files identified as Microsoft Word 2007+; SHA-256 hashes recorded and both ZIP tests report no errors.*
+*Figure 06. Both restored files identified as Microsoft Word 2007+; SHA-256 hashes recorded and both ZIP tests report no errors.*
 
 ## Detection and corrective controls
 
@@ -55,9 +55,9 @@ Controls: isolate affected endpoints, preserve evidence, eradicate the confirmed
 
 MITRE ATT&CK: T1486 — Data Encrypted for Impact. NIST CSF 2.0: DE.CM, RS.MI, RC.RP (proposed alignment, not tested compliance).
 
-![Evidence 13: TryHackMe confirms 100% room completion.](screenshots/13_room_completion.webp)
+![Figure 07: TryHackMe confirms 100% room completion.](screenshots/13_room_completion.webp)
 
-*Evidence 13. TryHackMe confirms 100% room completion.*
+*Figure 07. TryHackMe confirms 100% room completion.*
 
 ## Limitations
 
