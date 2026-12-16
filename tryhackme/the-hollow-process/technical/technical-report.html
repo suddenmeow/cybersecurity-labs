@@ -43,15 +43,15 @@
 </table>
 <h2>1. Acquisition and preservation</h2>
 <p>DefenseBox (10.66.109.81) collected artifacts from Windows Server 2019 Datacenter (10.66.164.195; CHANGE-MY-HOSTN). WinRM TrustedHosts was restricted to the target; TCP 5985 connectivity was verified. Kansa acquired account, process, network, DNS, scheduled task, WMI, service and application-history artifacts. Fourteen of 15 jobs completed; Get-WMIRecentApps failed because <code>root\CCM\SoftwareMeteringAgent</code> was unavailable. This was documented as a coverage gap, not evidence of interference. The original collection (<code>Output_20261202055310</code>) was hashed before analysis; custom outputs were kept separate. Live collection generates endpoint activity and is not equivalent to write-blocked acquisition.</p>
-<p><img src="screenshots/02_winrm_connectivity.png" alt="Winrm connectivity"></p>
-<p><img src="screenshots/03_kansa_modules.png" alt="Kansa modules"></p>
-<p><img src="screenshots/04_kansa_execution.png" alt="Kansa execution"></p>
-<p><img src="screenshots/04a_kansa_error_log.png" alt="Kansa error log"></p>
-<p><img src="screenshots/05_kansa_output.png" alt="Kansa output"></p>
-<p><img src="screenshots/06_evidence_hashes.png" alt="Evidence hashes"></p>
+<figure><img src="screenshots/02_winrm_connectivity.png" alt="Winrm connectivity"><figcaption>Figure 01. Winrm connectivity.</figcaption></figure>
+<figure><img src="screenshots/03_kansa_modules.png" alt="Kansa modules"><figcaption>Figure 02. Kansa modules.</figcaption></figure>
+<figure><img src="screenshots/04_kansa_execution.png" alt="Kansa execution"><figcaption>Figure 03. Kansa execution.</figcaption></figure>
+<figure><img src="screenshots/04a_kansa_error_log.png" alt="Kansa error log"><figcaption>Figure 04. Kansa error log.</figcaption></figure>
+<figure><img src="screenshots/05_kansa_output.png" alt="Kansa output"><figcaption>Figure 05. Kansa output.</figcaption></figure>
+<figure><img src="screenshots/06_evidence_hashes.png" alt="Evidence hashes"><figcaption>Figure 06. Evidence hashes.</figcaption></figure>
 <h2>2. Account and process investigation</h2>
 <p><strong>IR-001 — Unexpected administrator.</strong> LocalAdmins listed Administrator, ServiceUser and <code>svc-monitor</code>. The latter resembles a monitoring account and had local administrative membership. Creation, use and creator remain unverified; security event logs would be needed to investigate attribution.</p>
-<p><img src="screenshots/07_unauthorized_admin.png" alt="Unauthorized admin"></p>
+<figure><img src="screenshots/07_unauthorized_admin.png" alt="Unauthorized admin"><figcaption>Figure 07. Unauthorized admin.</figcaption></figure>
 <p><strong>IR-002 — Executable masquerading.</strong> Six of 102 process records were <code>svchost32.exe</code>, running from <code>C:\Windows\Temp\</code> as <code>NT AUTHORITY\SYSTEM</code>, referencing <code>C:\Scripts\Beacon.ps1</code> with PowerShell-style arguments for hidden-window execution and disabled profile loading. The name and location differ from the legitimate System32 service host. This supported the hypothesis of a renamed PowerShell binary.</p>
 <table>
 <thead>
@@ -88,17 +88,17 @@
 </tbody>
 </table>
 <p>Only parent PID 1528 was found: System32 <code>svchost.exe</code> hosting the Schedule service. This supports scheduled execution of PID 1880, but creation-time comparison and task logs are needed to rule out PID reuse and identify a specific task. The other parents may have exited before collection.</p>
-<p><img src="screenshots/08_process_inventory.png" alt="Process inventory"></p>
-<p><img src="screenshots/08_suspicious_process.png" alt="Suspicious process"></p>
-<p><img src="screenshots/08a_process_masquerading.png" alt="Process masquerading"></p>
-<p><img src="screenshots/08b_parent_process_analysis.png" alt="Parent process analysis"></p>
+<figure><img src="screenshots/08_process_inventory.png" alt="Process inventory"><figcaption>Figure 08. Process inventory.</figcaption></figure>
+<figure><img src="screenshots/08_suspicious_process.png" alt="Suspicious process"><figcaption>Figure 09. Suspicious process.</figcaption></figure>
+<figure><img src="screenshots/08a_process_masquerading.png" alt="Process masquerading"><figcaption>Figure 10. Process masquerading.</figcaption></figure>
+<figure><img src="screenshots/08b_parent_process_analysis.png" alt="Parent process analysis"><figcaption>Figure 11. Parent process analysis.</figcaption></figure>
 <h2>3. Network and DNS correlation</h2>
 <p><strong>IR-003 — Listener.</strong> Netstat and ProcsWMI correlation identified PID 1880 listening on TCP 8531 at <code>0.0.0.0</code>. The port is commonly associated with WSUS HTTPS, but the owning executable was suspicious. Binding to all IPv4 interfaces does not establish external reachability or successful C2.</p>
-<p><img src="screenshots/09_network_listener.png" alt="Network listener"></p>
-<p><img src="screenshots/09a_network_pid_correlation.png" alt="Network pid correlation"></p>
+<figure><img src="screenshots/09_network_listener.png" alt="Network listener"><figcaption>Figure 12. Network listener.</figcaption></figure>
+<figure><img src="screenshots/09a_network_pid_correlation.png" alt="Network pid correlation"><figcaption>Figure 13. Network pid correlation.</figcaption></figure>
 <p><strong>IR-004 — DNS anomaly.</strong> The domain <code>winupdate-metrics-relay[.]net</code> resembled Windows Update infrastructure. Its A record pointed to <code>203.0.113.50</code>; the corresponding PTR and A records had a remaining TTL of 602,920 seconds. The AAAA query returned status 9501 (no records). TEST-NET-3 (RFC 5737) indicates simulated infrastructure. The responsible process and any actual connection remain unverified.</p>
-<p><img src="screenshots/10_suspicious_dns.png" alt="Suspicious dns"></p>
-<p><img src="screenshots/10a_dns_record_details.png" alt="Dns record details"></p>
+<figure><img src="screenshots/10_suspicious_dns.png" alt="Suspicious dns"><figcaption>Figure 14. Suspicious dns.</figcaption></figure>
+<figure><img src="screenshots/10a_dns_record_details.png" alt="Dns record details"><figcaption>Figure 15. Dns record details.</figcaption></figure>
 <h2>4. Persistence findings</h2>
 <table>
 <thead>
@@ -128,18 +128,18 @@
 </table>
 <p>Five suspicious configurations span four categories. Their presence is verified; successful activation of each mechanism was not tested.</p>
 <h3>Scheduled tasks</h3>
-<p><img src="screenshots/11_scheduled_tasks.png" alt="Scheduled tasks"></p>
-<p><img src="screenshots/12_scheduled_task_details.png" alt="Scheduled task details"></p>
+<figure><img src="screenshots/11_scheduled_tasks.png" alt="Scheduled tasks"><figcaption>Figure 16. Scheduled tasks.</figcaption></figure>
+<figure><img src="screenshots/12_scheduled_task_details.png" alt="Scheduled task details"><figcaption>Figure 17. Scheduled task details.</figcaption></figure>
 <h3>WMI subscription</h3>
-<p><img src="screenshots/13_wmi_event_consumer.png" alt="Wmi event consumer"></p>
-<p><img src="screenshots/14a_wmi_event_filter.png" alt="Wmi event filter"></p>
-<p><img src="screenshots/14b_wmi_subscription_binding.png" alt="Wmi subscription binding"></p>
+<figure><img src="screenshots/13_wmi_event_consumer.png" alt="Wmi event consumer"><figcaption>Figure 18. Wmi event consumer.</figcaption></figure>
+<figure><img src="screenshots/14a_wmi_event_filter.png" alt="Wmi event filter"><figcaption>Figure 19. Wmi event filter.</figcaption></figure>
+<figure><img src="screenshots/14b_wmi_subscription_binding.png" alt="Wmi subscription binding"><figcaption>Figure 20. Wmi subscription binding.</figcaption></figure>
 <h3>Registry</h3>
-<p><img src="screenshots/18_registry_collector_script.png" alt="Registry collector script"></p>
-<p><img src="screenshots/19_registry_collector_execution.png" alt="Registry collector execution"></p>
-<p><img src="screenshots/20_winlogon_persistence.png" alt="Winlogon persistence"></p>
+<figure><img src="screenshots/18_registry_collector_script.png" alt="Registry collector script"><figcaption>Figure 21. Registry collector script.</figcaption></figure>
+<figure><img src="screenshots/19_registry_collector_execution.png" alt="Registry collector execution"><figcaption>Figure 22. Registry collector execution.</figcaption></figure>
+<figure><img src="screenshots/20_winlogon_persistence.png" alt="Winlogon persistence"><figcaption>Figure 23. Winlogon persistence.</figcaption></figure>
 <h3>Service recovery</h3>
-<p><img src="screenshots/22_service_recovery.png" alt="Service recovery"></p>
+<figure><img src="screenshots/22_service_recovery.png" alt="Service recovery"><figcaption>Figure 24. Service recovery.</figcaption></figure>
 <h2>5. Adaptive binary identification and custom collectors</h2>
 <p>The first collector returned a valid Microsoft Windows signature, SHA-256 and size of 448,000 bytes; OriginalFilename and other version fields were blank. Missing metadata did not establish deliberate removal. To test the renamed-PowerShell hypothesis independently, I collected hashes for four reference binaries.</p>
 <table>
@@ -179,11 +179,11 @@
 </tbody>
 </table>
 <p>The exact SHA-256 match establishes strong evidence of on-disk identity with native Windows PowerShell. This is consistent with abuse of a signed legitimate utility under a deceptive filename, not proof of process hollowing or memory integrity. The target reference was not validated against an external trusted baseline.</p>
-<p><img src="screenshots/15_binary_metadata_script.png" alt="Binary metadata script"></p>
-<p><img src="screenshots/16_binary_collector_execution.png" alt="Binary collector execution"></p>
-<p><img src="screenshots/17_original_binary_metadata.png" alt="Original binary metadata"></p>
-<p><img src="screenshots/17a_binary_comparison_script.png" alt="Binary comparison script"></p>
-<p><img src="screenshots/17b_binary_hash_comparison.png" alt="Binary hash comparison"></p>
+<figure><img src="screenshots/15_binary_metadata_script.png" alt="Binary metadata script"><figcaption>Figure 25. Binary metadata script.</figcaption></figure>
+<figure><img src="screenshots/16_binary_collector_execution.png" alt="Binary collector execution"><figcaption>Figure 26. Binary collector execution.</figcaption></figure>
+<figure><img src="screenshots/17_original_binary_metadata.png" alt="Original binary metadata"><figcaption>Figure 27. Original binary metadata.</figcaption></figure>
+<figure><img src="screenshots/17a_binary_comparison_script.png" alt="Binary comparison script"><figcaption>Figure 28. Binary comparison script.</figcaption></figure>
+<figure><img src="screenshots/17b_binary_hash_comparison.png" alt="Binary hash comparison"><figcaption>Figure 29. Binary hash comparison.</figcaption></figure>
 <p>The three read-only collectors executed successfully in the lab; the source below reconstructs their functionality from the conversation, not verified byte-for-byte exports. Reconstructed versions have not been independently runtime-tested on Windows. They do not launch suspect files or write registry values.</p>
 <h3>Get-SuspiciousBinary.ps1</h3>
 <pre><code class="language-powershell"># Get-SuspiciousBinary.ps1
@@ -268,9 +268,9 @@ foreach ($path in $paths) {
 </code></pre>
 <h2>6. Historical execution and cross-artifact hunting</h2>
 <p><strong>IR-009 — Secondary path.</strong> The Administrator profile's 30 UserAssist records contained both Temp and ProgramData executable paths. Both relevant records had Count 0. The November 27, 2026 KeyLastWriteTime is a key modification timestamp, not a confirmed per-file execution time. The ProgramData entry corroborates the second scheduled task's path but does not independently prove a successful launch.</p>
-<p><img src="screenshots/21_userassist_execution_history.png" alt="Userassist execution history"></p>
+<figure><img src="screenshots/21_userassist_execution_history.png" alt="Userassist execution history"><figcaption>Figure 30. Userassist execution history.</figcaption></figure>
 <p>Searching the four collection directories for the executable or script yielded 16 matching CSV lines in nine files: ProcsWMI (6), LogUserAssist (2), SchedTasks (2), and one each in Netstat, SvcFail, WMIEvtConsumer, SuspiciousBinary, BinaryComparison and RegistryStartup. These are references, not 16 distinct malicious events.</p>
-<p><img src="screenshots/23_cross_artifact_correlation.png" alt="Cross artifact correlation"></p>
+<figure><img src="screenshots/23_cross_artifact_correlation.png" alt="Cross artifact correlation"><figcaption>Figure 31. Cross artifact correlation.</figcaption></figure>
 <h2>7. Indicator register and MITRE ATT&amp;CK</h2>
 <table>
 <thead>
@@ -356,10 +356,10 @@ foreach ($path in $paths) {
 <h2>8. Integrity, limitations and response recommendations</h2>
 <p>Final SHA-256 verification returned True for all 16 original files (zero mismatches). This establishes stability since initial hashing, not pre-acquisition authenticity or integrity of later custom collections. Raw CSVs and the manifest were not exported; the retained screenshots cannot reproduce the original acquisition. The investigation did not establish initial access, attacker identity, successful C2, exfiltration, full chronology or process hollowing. No live remediation or deliberate persistence activation was performed.</p>
 <p>For a comparable production incident: isolate the host through approved controls; preserve volatile memory, event logs and suspect files; investigate account changes and credential exposure; review network telemetry; validate binaries against trusted references; remove unauthorized persistence under change control; rebuild if integrity cannot be established; and hunt for related behaviors across other endpoints.</p>
-<p><img src="screenshots/23a_evidence_integrity_verification.png" alt="Evidence integrity verification"></p>
+<figure><img src="screenshots/23a_evidence_integrity_verification.png" alt="Evidence integrity verification"><figcaption>Figure 32. Evidence integrity verification.</figcaption></figure>
 <h2>Conclusion</h2>
 <p>The investigation demonstrates authorized remote triage, process and network correlation, adaptive PowerShell development, persistence detection, evidence preservation and confidence-aware reporting. The strongest result was resolving binary identity through cryptographic comparison rather than trusting incomplete metadata or a valid signature.</p>
-<p><img src="screenshots/24_room_completion.png" alt="Room completion"></p>
+<figure><img src="screenshots/24_room_completion.png" alt="Room completion"><figcaption>Figure 33. Room completion.</figcaption></figure>
 <h2>References</h2>
 <p><a href="https://tryhackme.com/room/thehollowprocess">TryHackMe — The Hollow Process</a> · <a href="https://github.com/davehull/Kansa">Kansa</a> · <a href="https://attack.mitre.org/">MITRE ATT&amp;CK</a> · <a href="https://datatracker.ietf.org/doc/html/rfc5737">RFC 5737</a> · <a href="https://tryhackme.com/legal/acceptable-use-policy">TryHackMe Acceptable Use Policy</a></p>
 </body></html>

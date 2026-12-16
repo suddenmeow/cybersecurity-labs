@@ -26,21 +26,35 @@ DefenseBox (10.66.109.81) collected artifacts from Windows Server 2019 Datacente
 
 ![Winrm connectivity](screenshots/02_winrm_connectivity.png)
 
+*Figure 01. Winrm connectivity.*
+
 ![Kansa modules](screenshots/03_kansa_modules.png)
+
+*Figure 02. Kansa modules.*
 
 ![Kansa execution](screenshots/04_kansa_execution.png)
 
+*Figure 03. Kansa execution.*
+
 ![Kansa error log](screenshots/04a_kansa_error_log.png)
+
+*Figure 04. Kansa error log.*
 
 ![Kansa output](screenshots/05_kansa_output.png)
 
+*Figure 05. Kansa output.*
+
 ![Evidence hashes](screenshots/06_evidence_hashes.png)
+
+*Figure 06. Evidence hashes.*
 
 ## 2. Account and process investigation
 
 **IR-001 — Unexpected administrator.** LocalAdmins listed Administrator, ServiceUser and `svc-monitor`. The latter resembles a monitoring account and had local administrative membership. Creation, use and creator remain unverified; security event logs would be needed to investigate attribution.
 
 ![Unauthorized admin](screenshots/07_unauthorized_admin.png)
+
+*Figure 07. Unauthorized admin.*
 
 **IR-002 — Executable masquerading.** Six of 102 process records were `svchost32.exe`, running from `C:\Windows\Temp\` as `NT AUTHORITY\SYSTEM`, referencing `C:\Scripts\Beacon.ps1` with PowerShell-style arguments for hidden-window execution and disabled profile loading. The name and location differ from the legitimate System32 service host. This supported the hypothesis of a renamed PowerShell binary.
 
@@ -57,11 +71,19 @@ Only parent PID 1528 was found: System32 `svchost.exe` hosting the Schedule serv
 
 ![Process inventory](screenshots/08_process_inventory.png)
 
+*Figure 08. Process inventory.*
+
 ![Suspicious process](screenshots/08_suspicious_process.png)
+
+*Figure 09. Suspicious process.*
 
 ![Process masquerading](screenshots/08a_process_masquerading.png)
 
+*Figure 10. Process masquerading.*
+
 ![Parent process analysis](screenshots/08b_parent_process_analysis.png)
+
+*Figure 11. Parent process analysis.*
 
 ## 3. Network and DNS correlation
 
@@ -69,13 +91,21 @@ Only parent PID 1528 was found: System32 `svchost.exe` hosting the Schedule serv
 
 ![Network listener](screenshots/09_network_listener.png)
 
+*Figure 12. Network listener.*
+
 ![Network pid correlation](screenshots/09a_network_pid_correlation.png)
+
+*Figure 13. Network pid correlation.*
 
 **IR-004 — DNS anomaly.** The domain `winupdate-metrics-relay[.]net` resembled Windows Update infrastructure. Its A record pointed to `203.0.113.50`; the corresponding PTR and A records had a remaining TTL of 602,920 seconds. The AAAA query returned status 9501 (no records). TEST-NET-3 (RFC 5737) indicates simulated infrastructure. The responsible process and any actual connection remain unverified.
 
 ![Suspicious dns](screenshots/10_suspicious_dns.png)
 
+*Figure 14. Suspicious dns.*
+
 ![Dns record details](screenshots/10a_dns_record_details.png)
+
+*Figure 15. Dns record details.*
 
 ## 4. Persistence findings
 
@@ -91,24 +121,42 @@ Five suspicious configurations span four categories. Their presence is verified;
 ### Scheduled tasks
 ![Scheduled tasks](screenshots/11_scheduled_tasks.png)
 
+*Figure 16. Scheduled tasks.*
+
 ![Scheduled task details](screenshots/12_scheduled_task_details.png)
+
+*Figure 17. Scheduled task details.*
 
 ### WMI subscription
 ![Wmi event consumer](screenshots/13_wmi_event_consumer.png)
 
+*Figure 18. Wmi event consumer.*
+
 ![Wmi event filter](screenshots/14a_wmi_event_filter.png)
 
+*Figure 19. Wmi event filter.*
+
 ![Wmi subscription binding](screenshots/14b_wmi_subscription_binding.png)
+
+*Figure 20. Wmi subscription binding.*
 
 ### Registry
 ![Registry collector script](screenshots/18_registry_collector_script.png)
 
+*Figure 21. Registry collector script.*
+
 ![Registry collector execution](screenshots/19_registry_collector_execution.png)
+
+*Figure 22. Registry collector execution.*
 
 ![Winlogon persistence](screenshots/20_winlogon_persistence.png)
 
+*Figure 23. Winlogon persistence.*
+
 ### Service recovery
 ![Service recovery](screenshots/22_service_recovery.png)
+
+*Figure 24. Service recovery.*
 
 ## 5. Adaptive binary identification and custom collectors
 
@@ -126,13 +174,23 @@ The exact SHA-256 match establishes strong evidence of on-disk identity with nat
 
 ![Binary metadata script](screenshots/15_binary_metadata_script.png)
 
+*Figure 25. Binary metadata script.*
+
 ![Binary collector execution](screenshots/16_binary_collector_execution.png)
+
+*Figure 26. Binary collector execution.*
 
 ![Original binary metadata](screenshots/17_original_binary_metadata.png)
 
+*Figure 27. Original binary metadata.*
+
 ![Binary comparison script](screenshots/17a_binary_comparison_script.png)
 
+*Figure 28. Binary comparison script.*
+
 ![Binary hash comparison](screenshots/17b_binary_hash_comparison.png)
+
+*Figure 29. Binary hash comparison.*
 
 The three read-only collectors executed successfully in the lab; the source below reconstructs their functionality from the conversation, not verified byte-for-byte exports. Reconstructed versions have not been independently runtime-tested on Windows. They do not launch suspect files or write registry values.
 
@@ -238,9 +296,13 @@ foreach ($path in $paths) {
 
 ![Userassist execution history](screenshots/21_userassist_execution_history.png)
 
+*Figure 30. Userassist execution history.*
+
 Searching the four collection directories for the executable or script yielded 16 matching CSV lines in nine files: ProcsWMI (6), LogUserAssist (2), SchedTasks (2), and one each in Netstat, SvcFail, WMIEvtConsumer, SuspiciousBinary, BinaryComparison and RegistryStartup. These are references, not 16 distinct malicious events.
 
 ![Cross artifact correlation](screenshots/23_cross_artifact_correlation.png)
+
+*Figure 31. Cross artifact correlation.*
 
 ## 7. Indicator register and MITRE ATT&CK
 
@@ -275,11 +337,15 @@ For a comparable production incident: isolate the host through approved controls
 
 ![Evidence integrity verification](screenshots/23a_evidence_integrity_verification.png)
 
+*Figure 32. Evidence integrity verification.*
+
 ## Conclusion
 
 The investigation demonstrates authorized remote triage, process and network correlation, adaptive PowerShell development, persistence detection, evidence preservation and confidence-aware reporting. The strongest result was resolving binary identity through cryptographic comparison rather than trusting incomplete metadata or a valid signature.
 
 ![Room completion](screenshots/24_room_completion.png)
+
+*Figure 33. Room completion.*
 
 ## References
 

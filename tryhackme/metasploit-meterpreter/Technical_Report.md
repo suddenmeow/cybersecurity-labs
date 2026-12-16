@@ -52,83 +52,85 @@ Proposed detections only; Windows audit policy, SACLs and sensor configuration a
 
 ## Evidence register
 
-### E01 — Framework initialization
+Figure numbers follow the order in this report. Evidence IDs (E01–E13) in the findings and technique references identify the original files; see the [figure and evidence cross-reference](Figure_Index.md).
+
+### Figure 01 — Framework initialization
 
 Metasploit console opened and the authenticated Windows SMB remote-execution module selected. The console identifies version 6.5.14-dev.
 
-[![E01 — Framework initialization](evidence/01-metasploit-initialization.png)](evidence/01-metasploit-initialization.png)
+[![Figure 01 — Framework initialization](evidence/01-metasploit-initialization.png)](evidence/01-metasploit-initialization.png)
 
-### E02 — Authenticated remote execution
+### Figure 02 — Authenticated remote execution
 
 The console records successful SMB authentication, a PowerShell-targeted execution attempt and an opened Meterpreter session. The service-start timeout did not prevent session establishment.
 
-[![E02 — Authenticated remote execution](evidence/02-authenticated-session.png)](evidence/02-authenticated-session.png)
+[![Figure 02 — Authenticated remote execution](evidence/02-authenticated-session.png)](evidence/02-authenticated-session.png)
 
-### E03 — Host discovery
+### Figure 03 — Host discovery
 
 System information identifies Windows Server 2019 (build 17763), an x64 OS and an x86 Meterpreter session. Host and domain identifiers are masked.
 
-[![E03 — Host discovery](evidence/03-system-information.png)](evidence/03-system-information.png)
+[![Figure 03 — Host discovery](evidence/03-system-information.png)](evidence/03-system-information.png)
 
-### E04 — Privilege and session validation
+### Figure 04 — Privilege and session validation
 
 The active session is listed as NT AUTHORITY\SYSTEM. This confirms effective SYSTEM privileges; no separate privilege-escalation step was observed.
 
-[![E04 — Privilege and session validation](evidence/04-session-privileges.png)](evidence/04-session-privileges.png)
+[![Figure 04 — Privilege and session validation](evidence/04-session-privileges.png)](evidence/04-session-privileges.png)
 
-### E05 — Domain controller discovery
+### Figure 05 — Domain controller discovery
 
 Domain enumeration returns a domain FQDN, NetBIOS name and a domain controller associated with the target. Identifiers are masked to avoid disclosing room answers.
 
-[![E05 — Domain controller discovery](evidence/05-domain-discovery.png)](evidence/05-domain-discovery.png)
+[![Figure 05 — Domain controller discovery](evidence/05-domain-discovery.png)](evidence/05-domain-discovery.png)
 
-### E06 — Native Windows shell
+### Figure 06 — Native Windows shell
 
 A Windows command shell was created. A Unix-style working-directory command was rejected by cmd.exe, and native directory listing succeeded.
 
-[![E06 — Native Windows shell](evidence/06-windows-shell.png)](evidence/06-windows-shell.png)
+[![Figure 06 — Native Windows shell](evidence/06-windows-shell.png)](evidence/06-windows-shell.png)
 
-### E07 — Filesystem discovery
+### Figure 07 — Filesystem discovery
 
 A directory listing revealed a child directory under a share-related location. A misspelled lookup returned File Not Found. This is filesystem evidence, not independent proof of SMB share permissions.
 
-[![E07 — Filesystem discovery](evidence/07-directory-enumeration.png)](evidence/07-directory-enumeration.png)
+[![Figure 07 — Filesystem discovery](evidence/07-directory-enumeration.png)](evidence/07-directory-enumeration.png)
 
-### E08 — Process discovery and migration
+### Figure 08 — Process discovery and migration
 
 The process listing identifies the 64-bit LSASS process; the console reports successful migration into that process. The screenshot does not establish the specific injection primitive or a persistence mechanism.
 
-[![E08 — Process discovery and migration](evidence/08-process-migration.png)](evidence/08-process-migration.png)
+[![Figure 08 — Process discovery and migration](evidence/08-process-migration.png)](evidence/08-process-migration.png)
 
-### E09 — Credential exposure
+### Figure 09 — Credential exposure
 
 Nine account records were returned, including privileged, domain and machine-account entries. All credential material and lab-specific account identifiers are masked; row labels preserve the observed account types.
 
-[![E09 — Credential exposure](evidence/09-credential-exposure.png)](evidence/09-credential-exposure.png)
+[![Figure 09 — Credential exposure](evidence/09-credential-exposure.png)](evidence/09-credential-exposure.png)
 
-### E10 — Password strength validation
+### Figure 10 — Password strength validation
 
 A public lookup service reported one matching NTLM value and recovered a plaintext result. Both the submitted hash and the recovered value are masked. No production credentials were used or should be uploaded to such services.
 
-[![E10 — Password strength validation](evidence/10-password-audit.png)](evidence/10-password-audit.png)
+[![Figure 10 — Password strength validation](evidence/10-password-audit.png)](evidence/10-password-audit.png)
 
-### E11 — Unsecured credential storage
+### Figure 11 — Unsecured credential storage
 
 The console found a text file in an installed-application directory and displayed an embedded plaintext credential. Challenge-specific paths and content are masked.
 
-[![E11 — Unsecured credential storage](evidence/11-plaintext-secret.png)](evidence/11-plaintext-secret.png)
+[![Figure 11 — Unsecured credential storage](evidence/11-plaintext-secret.png)](evidence/11-plaintext-secret.png)
 
-### E12 — Sensitive web-root data
+### Figure 12 — Sensitive web-root data
 
 Another text file was located in an IIS web-root directory and read locally. HTTP reachability, internet exposure and subsequent access were not tested.
 
-[![E12 — Sensitive web-root data](evidence/12-webroot-data.png)](evidence/12-webroot-data.png)
+[![Figure 12 — Sensitive web-root data](evidence/12-webroot-data.png)](evidence/12-webroot-data.png)
 
-### E13 — Room completion
+### Figure 13 — Room completion
 
 The room interface displays 100% completion. The profile avatar is masked; completion is independently supported by this screenshot.
 
-[![E13 — Room completion](evidence/13-room-completion.png)](evidence/13-room-completion.png)
+[![Figure 13 — Room completion](evidence/13-room-completion.png)](evidence/13-room-completion.png)
 
 ## References
 

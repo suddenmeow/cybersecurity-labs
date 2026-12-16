@@ -24,3 +24,5 @@ Authorized TryHackMe environment only. Findings describe observed console output
 ## Publishing
 
 Copy this folder into the existing cybersecurity portfolio, update the repository index, and publish the relative HTML links through the existing GitHub Pages setup if enabled. No external assets or scripts are needed.
+
+[Figure and evidence cross-reference](Figure_Index.md)

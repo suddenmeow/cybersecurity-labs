@@ -17,6 +17,8 @@ I investigated a simulated Windows endpoint using Kansa, WinRM and PowerShell. T
 
 ![Room completion](screenshots/completion.png)
 
+*Figure 01. Room completion.*
+
 ## Investigation and findings
 
 **Acquisition and integrity.** I established authorized remote connectivity, reviewed the configured Kansa modules, acquired endpoint artifacts and created an initial SHA-256 manifest. One collector failed because a required dependency was unavailable; I documented the gap rather than modifying the target.

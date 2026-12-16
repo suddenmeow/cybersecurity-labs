@@ -25,6 +25,8 @@ I launched both TryHackMe virtual machines: the AttackBox (attacker workstation)
 
 ![TryHackMe virtual environment](screenshots/01-lab-setup.png)
 
+*Figure 01. TryHackMe virtual environment.*
+
 ### 2. Find the Checkmate-Blocking Function
 
 The application offered a mate-in-one position. Attempting `Ra8#` produced a warning rather than allowing the move. I opened Firefox **Developer Tools -> Debugger**, expanded **`js/app.js`**, and identified the function `preMoveCheck(from, to, promotion)`.
@@ -48,6 +50,8 @@ When both conditions are true, the application displays a warning and returns `f
 
 ![JavaScript function responsible for blocking checkmate](screenshots/02-javascript-inspection.png)
 
+*Figure 02. JavaScript function responsible for blocking checkmate.*
+
 ### 3. Attempt a Simple Console Override (Unsuccessful)
 
 I initially tried replacing the function in the Firefox Console:
@@ -62,7 +66,11 @@ The Console displayed the new function, but the web application still showed the
 
 ![Function override attempted in Firefox Console](screenshots/03-function-override-attempt.png)
 
+*Figure 03. Function override attempted in Firefox Console.*
+
 ![Checkmate warning still appears](screenshots/04-warning-persists.png)
+
+*Figure 04. Checkmate warning still appears.*
 
 ### 4. Pause Execution at the Blocking Condition
 
@@ -77,6 +85,8 @@ if (result && probe.isCheckmate())
 I then attempted `Ra8#` again. Firefox paused execution before evaluating the condition.The paused state showed the attempted move from `a1` to `a8`, providing access to the function's local variables.
 
 ![Execution paused at breakpoint on line 257](screenshots/05-debugger-breakpoint.png)
+
+*Figure 05. Execution paused at breakpoint on line 257.*
 
 ### 5. Modify the Local Variable and Resume Execution
 
@@ -110,6 +120,8 @@ I pressed then resumed execution. This changed the temporary pre-move check, it 
 
 ![Modifying the local result variable while the Debugger is paused](screenshots/06-runtime-variable-null.png)
 
+*Figure 06. Modifying the local result variable while the Debugger is paused.*
+
 ### 6. Observe Application Network Traffic
 
 During a separate interaction, I inspected the application's network traffic using **Firefox Developer Tools -> Network -> XHR**.
@@ -127,6 +139,8 @@ This confirmed that the chess application communicates with a backend API to pro
 
 ![Firefox Network tab showing POST to the move API](screenshots/07-network-api-request.png)
 
+*Figure 07. Firefox Network tab showing POST to the move API.*
+
 ### 7. Verify Successful Exploitation
 
 After resuming the paused execution, the application accepted the previously blocked move:
@@ -140,6 +154,8 @@ The interface displayed:
 The challenge flag appeared, confirming successful lab completion. The flag has been redacted from the screenshot to avoid publishing the answer.
 
 ![Checkmate accepted with challenge flag redacted](screenshots/08-success-flag-redacted.png)
+
+*Figure 08. Checkmate accepted with challenge flag redacted.*
 
 ## Technical Finding
 
