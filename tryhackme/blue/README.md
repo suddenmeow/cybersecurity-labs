@@ -20,6 +20,6 @@ A controlled Windows vulnerability assessment identified legacy SMBv1 exposure a
 
 ## Evidence
 
-The public evidence folder contains 10 native-size numbered PNGs. Evidence IDs are stable across both reports, the file names and manifest. One exact duplicate and 16 other unique screenshots were omitted from the original 27-capture archive for relevance or publication safety.
+The evidence folder contains 18 native-size numbered PNGs (10 existing figures and 8 supplementary figures). Evidence IDs are stable across both reports, filenames and manifest. One exact duplicate and 8 other unique captures were omitted from the original 27-capture archive. The evidence manifest maintains the item-by-item review of every source capture.
 
 The evidence follows a numbered figure-and-caption register and retains original non-sensitive command lines, generic prompts and corresponding outputs. No source captures, secret values, challenge answers or operational exploit configurations are included. This is a report of a single isolated authorized training exercise, not a guide to attacking third-party systems.

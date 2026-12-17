@@ -22,16 +22,16 @@ Completed the TryHackMe Blue room with **100% completion**. The exercise demonst
 | Target observed | Windows Server 2012 R2 Datacenter, x64; build 9600 |
 | Tools observed | Nmap, Metasploit Framework, Meterpreter, John the Ripper |
 | Outcome | 100% room completion; three challenge markers observed in source evidence |
-| Evidence | 10 numbered, redacted native-resolution PNGs selected from 27 supplied captures (26 unique) |
+| Evidence | 18 numbered, redacted native-resolution PNGs selected from 27 supplied captures (26 unique) |
 
 ## Key findings
 
 | Finding | Risk / impact | Evidence |
 | --- | --- | --- |
-| F-01 · Legacy SMB remote-code-execution exposure | **Critical** — controlled validation confirmed access to the host; SYSTEM-level execution was observed. | 01, 02, 04, 05 |
-| F-02 · Unsupported operating-system baseline | **High** — continued use of an obsolete server platform compounds patch-management and support risk. | 04 |
-| F-03 · Local credential exposure and weak password | **High** — local credential records were exposed and one lab password was recovered offline. | 07, 08 |
-| F-04 · Confidentiality impact | **High impact** — privileged access reached system and user file areas. This is a consequence of F-01, not an independent vulnerability. | 09 |
+| F-01 · Legacy SMB remote-code-execution exposure | **Critical** — controlled validation confirmed access to the host; SYSTEM-level execution was observed. | 03, 04, 06, 09 |
+| F-02 · Unsupported operating-system baseline | **High** — continued use of an obsolete server platform compounds patch-management and support risk. | 06 |
+| F-03 · Local credential exposure and weak password | **High** — local credential records were exposed and one lab password was recovered offline. | 12, 14 |
+| F-04 · Confidentiality impact | **High impact** — privileged access reached system and user file areas. This is a consequence of F-01, not an independent vulnerability. | 17 |
 
 ## Defensive recommendations
 
@@ -42,31 +42,43 @@ Completed the TryHackMe Blue room with **100% completion**. The exercise demonst
 
 ## Selected evidence
 
-Evidence identifiers are stable across both reports, filenames and manifest. The overview intentionally includes a subset; the technical report follows the established numbered-figure register, with original non-sensitive terminal commands and corresponding outputs.
+Evidence identifiers are stable across both reports, filenames and manifest. The overview intentionally includes six representative figures; the technical report contains all 18, including eight supplementary figures. Original non-sensitive terminal commands and corresponding outputs are retained where appropriate.
 
-### Figure 02 — SMB vulnerability finding
+### Figure 02 — Saved assessment results
 
-![Evidence 02: SMB vulnerability finding](evidence/02-smb-vulnerability.png)
+![Evidence 02: Saved assessment results](evidence/02-saved-scan-review.png)
 
-Highlighted SMBv1 vulnerability result associated with MS17-010; the service inventory and diagnostic output provide context for the scan. Native size: 1397 × 1266 px.
+The saved scan result records the host-up status, closed-port count, service inventory, vulnerability finding and completed assessment. The original invocation and target details are withheld.
 
-### Figure 05 — SYSTEM-level execution context
+### Figure 04 — SMB vulnerability finding
 
-![Evidence 05: SYSTEM-level execution context](evidence/05-system-privilege.png)
+![Evidence 04: SMB vulnerability finding](evidence/04-smb-vulnerability.png)
 
-Session inventory, session-opened status, original identity commands, Windows process/channel status and SYSTEM result independently document the execution context. Host and connection identifiers and session-conversion commands are concealed. Native size: 1399 × 1259 px.
+Highlighted SMBv1 vulnerability result associated with MS17-010; the service inventory and diagnostic output provide context for the scan.
 
-### Figure 08 — Weak-password validation result
+### Figure 09 — SYSTEM-level execution context
 
-![Evidence 08: Weak-password validation result](evidence/08-password-risk.png)
+![Evidence 09: SYSTEM-level execution context](evidence/09-system-privilege.png)
 
-Original benign local navigation and listing commands, file metadata, one loaded password hash and completed audit status. The aggregate result indicates one successful recovery; underlying credentials, recovered plaintext and audit invocation remain concealed. Native size: 1397 × 1260 px.
+Session inventory, session-opened status, original identity commands, Windows process/channel status and SYSTEM result independently document the execution context. Host and connection identifiers and session-conversion commands are concealed.
 
-### Figure 10 — Room completion
+### Figure 14 — Weak-password validation result
 
-![Evidence 10: Room completion](evidence/10-room-completion.png)
+![Evidence 14: Weak-password validation result](evidence/14-password-risk.png)
 
-TryHackMe Blue room completion indicator shows 100%. Native size: 1126 × 399 px.
+Original benign local navigation and listing commands, file metadata, one loaded password hash and completed audit status. The aggregate result indicates one successful recovery; underlying credentials, recovered plaintext and audit invocation remain concealed.
+
+### Figure 15 — Initial filesystem inventory
+
+![Evidence 15: Initial filesystem inventory](evidence/15-filesystem-baseline.png)
+
+Original read-only working-directory checks and directory listing establish access to the Windows system and root directory contexts. Environment-specific filenames, challenge content and unrelated privileged operations are withheld.
+
+### Figure 18 — Room completion
+
+![Evidence 18: Room completion](evidence/18-room-completion.png)
+
+TryHackMe Blue room completion indicator shows 100%.
 
 ## Skills demonstrated
 
