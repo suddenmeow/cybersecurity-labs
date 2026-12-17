@@ -1,0 +1,125 @@
+{
+  "lab": "TryHackMe Blue",
+  "author": "Ilya Reish",
+  "classification": "public, redacted",
+  "evidence_date_utc": "2026-12-17",
+  "source_capture_count": 27,
+  "unique_capture_count": 26,
+  "published_evidence_count": 10,
+  "omitted_unique_captures": 16,
+  "hash_algorithm": "SHA-256",
+  "hash_scope": "Final exported redacted PNG bytes; not source chain of custody",
+  "policy": "Native pixel dimensions preserved. Opaque pixel masks cover sensitive information, challenge answers and operational details. Selected original benign commands and generic prompts remain visible. PNGs are exported without source metadata. Original captures are not distributed.",
+  "evidence": [
+    {
+      "id": "01",
+      "file": "evidence/01-service-inventory.png",
+      "title": "Windows service inventory",
+      "description": "Service inventory and local scan-results review, including the original open-port table, diagnostic results, and the SMBv1 finding.",
+      "width": 1398,
+      "height": 1262,
+      "sha256": "88a225d788841de9b00fecef19bf6ed7e162115f7de40218674b5ca7a7956206",
+      "bytes": 473408,
+      "redaction": "Targeted opaque pixel replacement; source metadata removed; native dimensions retained. Non-sensitive command lines and associated outputs remain visible."
+    },
+    {
+      "id": "02",
+      "file": "evidence/02-smb-vulnerability.png",
+      "title": "SMB vulnerability finding",
+      "description": "Highlighted SMBv1 vulnerability result associated with MS17-010; the service inventory and diagnostic output provide context for the scan.",
+      "width": 1397,
+      "height": 1266,
+      "sha256": "d6cd6f7e20c8988a4a08b9da2b57ce0d0bf7bc0933bf2c1a6c414a44a91bd8bb",
+      "bytes": 473418,
+      "redaction": "Targeted opaque pixel replacement; source metadata removed; native dimensions retained. Non-sensitive command lines and associated outputs remain visible."
+    },
+    {
+      "id": "03",
+      "file": "evidence/03-framework-baseline.png",
+      "title": "Metasploit framework baseline",
+      "description": "The framework console banner and original console-launch command document the authorized lab tooling, without operational exploit configuration.",
+      "width": 1397,
+      "height": 1261,
+      "sha256": "9fc0d6620a14398ddbeb742f0a677d8b4009704511f0e03d12e9ec2c51daa819",
+      "bytes": 294520,
+      "redaction": "Opaque pixel replacement; source metadata removed. Native dimensions retained. Benign commands or generic prompts retained where safe."
+    },
+    {
+      "id": "04",
+      "file": "evidence/04-controlled-access.png",
+      "title": "Controlled validation outcome",
+      "description": "Controlled validation output confirms the Windows Server 2012 R2 identification, a positive vulnerability check, and the opening of a Windows command session. The generic Windows prompt is visible; connection and execution configuration are withheld.",
+      "width": 1397,
+      "height": 1262,
+      "sha256": "e6169924f6e10dcc07b1677edd41da0580c02024ea41800f718b93391466edf3",
+      "bytes": 221361,
+      "redaction": "Targeted opaque pixel replacement; source metadata removed; native dimensions retained. Non-sensitive command lines and associated outputs remain visible."
+    },
+    {
+      "id": "05",
+      "file": "evidence/05-system-privilege.png",
+      "title": "SYSTEM-level execution context",
+      "description": "Session inventory, session-opened status, original identity commands, Windows process/channel status and SYSTEM result independently document the execution context. Host and connection identifiers and session-conversion commands are concealed.",
+      "width": 1399,
+      "height": 1259,
+      "sha256": "0ffb299eb8f2d5aea0a1ec4496b2b26b9c15dffe6e7f2b6370a285e159eaa6ff",
+      "bytes": 335019,
+      "redaction": "Targeted opaque pixel replacement; source metadata removed; native dimensions retained. Non-sensitive command lines and associated outputs remain visible."
+    },
+    {
+      "id": "06",
+      "file": "evidence/06-process-context.png",
+      "title": "Process context and privilege retention",
+      "description": "Original process and identity commands with Windows process inventory, PID/PPID, architecture, identity and standard executable paths. The successful context-change status is retained, but its destination and operational command are withheld.",
+      "width": 1400,
+      "height": 1262,
+      "sha256": "b74ffffb9397efee3dd567975b40a8a15c88ae9e3995066a79de956a222925a7",
+      "bytes": 950961,
+      "redaction": "Targeted opaque pixel replacement; source metadata removed; native dimensions retained. Non-sensitive command lines and associated outputs remain visible."
+    },
+    {
+      "id": "07",
+      "file": "evidence/07-credential-exposure.png",
+      "title": "Credential exposure evidence",
+      "description": "Original Windows process inventory and identity verification give context for privileged local credential exposure. Three credential records were present in the source; each account identifier and credential value is redacted.",
+      "width": 1394,
+      "height": 1260,
+      "sha256": "912b280cb38f10eb8f752822f38c061ede49930b35d81a64bf58670149df5271",
+      "bytes": 511423,
+      "redaction": "Targeted opaque pixel replacement; source metadata removed; native dimensions retained. Non-sensitive command lines and associated outputs remain visible."
+    },
+    {
+      "id": "08",
+      "file": "evidence/08-password-risk.png",
+      "title": "Weak-password validation result",
+      "description": "Original benign local navigation and listing commands, file metadata, one loaded password hash and completed audit status. The aggregate result indicates one successful recovery; underlying credentials, recovered plaintext and audit invocation remain concealed.",
+      "width": 1397,
+      "height": 1260,
+      "sha256": "548b03a3d6b2bfb3a5253a1645e5753a59ab0a2476e1184c7368d6ee392645d3",
+      "bytes": 196710,
+      "redaction": "Targeted opaque pixel replacement; source metadata removed; native dimensions retained. Non-sensitive command lines and associated outputs remain visible."
+    },
+    {
+      "id": "09",
+      "file": "evidence/09-file-access.png",
+      "title": "File-access evidence",
+      "description": "Original read-only listing command and file inventory document system and user area access. The search result count and file metadata remain visible; challenge names, exact locations, flags and retrieval commands are obscured.",
+      "width": 1399,
+      "height": 1262,
+      "sha256": "ee8af285926c04fb5c85d9cf219040462fdbc0aaae8db42f712a7dde3a7fcd85",
+      "bytes": 353297,
+      "redaction": "Targeted opaque pixel replacement; source metadata removed; native dimensions retained. Non-sensitive command lines and associated outputs remain visible."
+    },
+    {
+      "id": "10",
+      "file": "evidence/10-room-completion.png",
+      "title": "Room completion",
+      "description": "TryHackMe Blue room completion indicator shows 100%.",
+      "width": 1126,
+      "height": 399,
+      "sha256": "5b4c0a9ebafbda6aab3dd122126109e4f426c2f0e0d64e947e6c7d6a75732192",
+      "bytes": 174379,
+      "redaction": "Opaque pixel replacement; source metadata removed. Native dimensions retained."
+    }
+  ]
+}
